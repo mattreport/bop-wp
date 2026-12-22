@@ -329,7 +329,7 @@ a.bopal-byline__when:hover { text-decoration: underline; }
 }
 @media (max-width: 781px) {
 	.bopal-board, .bopal-board:not(.bopal-board--home) { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 56px; }
-	.bopal-board__nav { position: static; display: flex; align-items: center; gap: 6px; max-height: none; margin: 0 0 18px; padding: 10px 16px; overflow-x: auto; background: #fff; border-bottom: 1px solid var(--b-line); scrollbar-width: none; }
+	.bopal-board__nav { position: relative; top: auto; display: flex; align-items: center; gap: 6px; max-height: none; margin: 0 0 18px; padding: 10px 16px; overflow-x: auto; background: #fff; border-bottom: 1px solid var(--b-line); scrollbar-width: none; }
 	.bopal-board__nav::-webkit-scrollbar { display: none; }
 	.bopal-board__brand, .bopal-spaces__label { display: none; }
 	.bopal-spaces { display: contents; }
