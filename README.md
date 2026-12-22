@@ -2,7 +2,7 @@
 
 **Turn your WordPress website into a community hub.** Buddy Ol’ Pal joins bbPress and BuddyPress into one members-only community, styled like a modern community app.
 
-[Website and video](https://buddyolpal.com/) · [FAQ and support](https://buddyolpal.com/faq) · [Report a bug](https://github.com/mattreport/bop-wp/issues)
+[Live demo](https://buddyolpal.com/demo) · [Website and video](https://buddyolpal.com/) · [FAQ and support](https://buddyolpal.com/faq) · [Report a bug](https://github.com/mattreport/bop-wp/issues)
 
 > **Early alpha.** Only use it on experimental projects, not on a live site or with real members.
 
@@ -16,6 +16,10 @@
 - A phone layout with a bottom tab bar
 
 Visitors see a front door and a Join form. The conversations stay out of search engines, feeds and the REST API.
+
+## Try it first
+
+[Open the live demo](https://buddyolpal.com/demo). It runs a sample community with LifterLMS courses in your browser, on WordPress Playground, and logs you in as the admin. It takes about half a minute to load, and nobody else sees what you do there.
 
 ## Install it
 
