@@ -351,9 +351,9 @@
 
 	// Messages and @ suggestions show a member's photo as a plain image. Without a photo it fails to load (inc/profiles.php
 	// asks Gravatar for that), and the initials used everywhere else take its place.
-	document.addEventListener( 'error', function ( e ) {
-		var img = e.target;
-		if ( ! img.matches || ! img.matches( '.bp-messages-content img.avatar, .atwho-view img' ) || 0 === img.src.indexOf( 'data:' ) ) {
+	var photos = '.bp-messages-content img.avatar, .atwho-view img';
+	var showInitials = function ( img ) {
+		if ( 0 === img.src.indexOf( 'data:' ) ) {
 			return;
 		}
 		var name = img.parentElement.querySelector( '.user-name, strong, small' );
@@ -372,7 +372,18 @@
 			return Array.from( word )[ 0 ] || '';
 		} ).join( '' ).toUpperCase(), 48, 51 );
 		img.src = canvas.toDataURL();
+	};
+	document.addEventListener( 'error', function ( e ) {
+		if ( e.target.matches && e.target.matches( photos ) ) {
+			showInitials( e.target );
+		}
 	}, true );
+	// This script is deferred, so on a slow connection some photos have already failed by now.
+	document.querySelectorAll( photos ).forEach( function ( img ) {
+		if ( img.complete && ! img.naturalWidth ) {
+			showInitials( img );
+		}
+	} );
 
 	/* ---------- "…" menus ---------- */
 

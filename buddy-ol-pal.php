@@ -3,7 +3,7 @@
  * Plugin Name:       Buddy Ol’ Pal
  * Plugin URI:        https://github.com/mattreport/bop-wp
  * Description:       Turns bbPress and BuddyPress into one members-only community with spaces, a feed, profiles, messages and a library, styled like a modern community app. A setup guide installs whatever is missing. Works with LifterLMS and Gravity Forms when you use them.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            Matt Medeiros
@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOPAL_VERSION', '0.1.1' );
+define( 'BOPAL_VERSION', '0.1.2' );
 define( 'BOPAL_FILE', __FILE__ );
 define( 'BOPAL_DIR', __DIR__ );
 define( 'BOPAL_URL', plugin_dir_url( __FILE__ ) );
