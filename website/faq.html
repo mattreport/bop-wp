@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>FAQ and support: Buddy Ol’ Pal</title>
+	<meta name="description" content="What Buddy Ol’ Pal is, how to install it, how to run your community, and what to do when something doesn’t work.">
+	<link rel="canonical" href="https://buddyolpal.com/faq">
+	<link rel="icon" href="favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="style.css">
+	<link rel="apple-touch-icon" href="touch-icon.png">
+	<meta name="theme-color" content="#f6f8fa">
+	<meta property="og:type" content="article">
+	<meta property="og:site_name" content="Buddy Ol’ Pal">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:url" content="https://buddyolpal.com/faq">
+	<meta property="og:title" content="Buddy Ol’ Pal: FAQ and support">
+	<meta property="og:description" content="What Buddy Ol’ Pal is, how to install it, how to run your community, and what to do when something doesn’t work.">
+	<meta property="og:image" content="https://buddyolpal.com/share.jpg">
+	<meta property="og:image:type" content="image/jpeg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="The Buddy Ol’ Pal thumbs up logo above the words: Turn your WordPress website into a community hub">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Buddy Ol’ Pal: FAQ and support">
+	<meta name="twitter:description" content="What Buddy Ol’ Pal is, how to install it, how to run your community, and what to do when something doesn’t work.">
+	<meta name="twitter:image" content="https://buddyolpal.com/share.jpg">
+	<meta name="twitter:image:alt" content="The Buddy Ol’ Pal thumbs up logo above the words: Turn your WordPress website into a community hub">
+</head>
+<body>
+	<header class="top">
+		<a class="brand" href="./"><img src="icon.svg" alt="" width="35" height="28">Buddy Ol’ Pal</a>
+		<a href="faq.html" aria-current="page">FAQ</a>
+		<a href="https://github.com/mattreport/bop-wp">GitHub</a>
+	</header>
+
+	<main class="article">
+		<h1>FAQ and support</h1>
+		<p>What Buddy Ol’ Pal is, how to set it up, how to run your community, and what to do when something doesn’t work.</p>
+
+		<div class="notice"><strong>This is an early alpha release.</strong> Only use it on experimental projects, not on a live site or with real members. <a href="#alpha">What that means</a></div>
+
+		<nav class="toc" aria-label="On this page">
+			<ul>
+				<li><a href="#what">What it is</a></li>
+				<li><a href="#install">Install it</a></li>
+				<li><a href="#run">Run your community</a></li>
+				<li><a href="#addons">Courses, forms and payments</a></li>
+				<li><a href="#privacy">Privacy and your data</a></li>
+				<li><a href="#trouble">When something doesn’t work</a></li>
+				<li><a href="#contribute">Contribute</a></li>
+			</ul>
+		</nav>
+
+		<h2 id="what">What it is</h2>
+
+		<h3>What is Buddy Ol’ Pal?</h3>
+		<p>A WordPress plugin that turns your website into a members-only community. It joins two free plugins, bbPress and BuddyPress, into one place that looks and works like a modern community app.</p>
+
+		<h3 id="alpha">Is it ready for my live site?</h3>
+		<p><strong>No, not yet.</strong> Buddy Ol’ Pal is an early alpha release. Expect bugs, and expect things to change between versions. Use it only on experimental projects: a test site you can afford to lose, with no real members, payments or private information on it.</p>
+
+		<h3>What do members get?</h3>
+		<ul>
+			<li>Spaces for each kind of conversation, and one feed with posts from all of them.</li>
+			<li>Replies, likes, pins, saved posts, search and @mentions.</li>
+			<li>A profile, a member directory, notifications and private messages.</li>
+			<li>A Library with your members-only articles, recordings and downloads.</li>
+			<li>A layout made for phones, with a tab bar at the bottom.</li>
+		</ul>
+
+		<h3>How is it different from Circle?</h3>
+		<p>Circle hosts your community on its own service. Buddy Ol’ Pal runs on your WordPress site, so the members, posts and messages are in your own database. You also look after the hosting, updates and email yourself.</p>
+
+		<h3>What does it cost?</h3>
+		<p>Buddy Ol’ Pal is free and open source, under the GPL. bbPress and BuddyPress are free too. Two optional plugins can add costs: Gravity Forms needs a paid license, and LifterLMS is free with paid add-ons.</p>
+
+		<h2 id="install">Install it</h2>
+
+		<h3>What do I need?</h3>
+		<p>A test site, because this is an early alpha release. It needs WordPress 6.7 or newer, PHP 8.1 or newer, and an administrator account. Your site also has to be able to send email, because new members confirm their address before they can log in.</p>
+
+		<h3>How do I install it?</h3>
+		<ol>
+			<li>On <a href="https://github.com/mattreport/bop-wp">GitHub</a>, choose <strong>Code</strong>, then <strong>Download ZIP</strong>.</li>
+			<li>In WordPress, go to <strong>Plugins → Add Plugin → Upload Plugin</strong>, choose the zip file, and activate it.</li>
+			<li>The setup guide opens. If bbPress or BuddyPress is missing, <strong>Install and continue</strong> installs both.</li>
+			<li>Give your community a name and colors, pick your first spaces, and decide who can join.</li>
+			<li>Choose <strong>Open the community</strong>, then write the first post, so nobody walks into an empty room.</li>
+		</ol>
+
+		<h3>Does it work with my theme?</h3>
+		<p>Yes. The community has its own top bar and its own look, and the rest of your site stays as it is. If you’d rather have your theme’s header and footer around it, choose that under <strong>Community → Name and look</strong>.</p>
+
+		<h3>I already use bbPress. What happens to my forums?</h3>
+		<p>They become spaces and keep their posts and addresses. Everyone has to log in to read them.</p>
+
+		<h2 id="run">Run your community</h2>
+
+		<h3>Where are the settings?</h3>
+		<p>Under <strong>Community</strong> in the WordPress menu, or <strong>Settings → Buddy Ol’ Pal</strong>. Both open the same screen, with five tabs: Overview, Name and look, Joining, Paid level, and Add-ons.</p>
+
+		<h3>How do I add a space?</h3>
+		<p>Go to <strong>Community → Overview → Add a space</strong>. bbPress calls spaces forums, so that’s the word you’ll see on the next screen.</p>
+
+		<h3>Who can join?</h3>
+		<p>You decide, under <strong>Community → Joining</strong>:</p>
+		<ul>
+			<li><strong>Anyone</strong> can join with a name, an email and a password.</li>
+			<li><strong>Anyone, with a Gravity Forms form</strong> lets you ask your own questions.</li>
+			<li><strong>Only people I add</strong> closes the Join page. You add people under <strong>Users → Add User</strong>.</li>
+		</ul>
+
+		<h3>How do I put something in the Library?</h3>
+		<p>Open any post or page, find <strong>Who can see this?</strong> in the sidebar, choose <strong>Members</strong>, and save. It moves into the Library and is locked for everyone else. Its title, featured image and excerpt stay public, so write an excerpt that makes people want to join.</p>
+
+		<h3>Can the community be my home page?</h3>
+		<p>Yes. Tick <strong>Make the community this site’s home page</strong> under <strong>Community → Joining</strong>. Members go straight to the feed. Visitors see your community’s name and buttons to join or log in.</p>
+
+		<h2 id="addons">Courses, forms and payments</h2>
+
+		<h3>What does LifterLMS add?</h3>
+		<p>Every course gets its own discussion space, open to the people enrolled in it, and members get a Courses page. A LifterLMS membership can also include your paid level.</p>
+
+		<h3>What does Gravity Forms add?</h3>
+		<p>Your own Join form, with any questions you like. It needs Gravity Forms and its User Registration add-on. Upload both zip files under <strong>Community → Add-ons</strong>, and Buddy Ol’ Pal can make the form for you.</p>
+
+		<h3>Can I charge for membership?</h3>
+		<p>The settings are there, but payments haven’t been tested with real money, so don’t charge anyone during the alpha. To try it, turn on the paid level under <strong>Community → Paid level</strong>. Those members get a badge and can open the Library items you mark for them. To take payments, use a LifterLMS membership, or a Gravity Forms payment add-on such as Stripe. You can also give someone the level by hand, on their screen under <strong>Users</strong>.</p>
+
+		<h2 id="privacy">Privacy and your data</h2>
+
+		<h3>What can visitors and search engines see?</h3>
+		<p>Your community’s name, the sentence about it, and the Join and Log in pages. Posts, replies, profiles and messages are for members only, and they’re left out of search engines, feeds and the WordPress REST API.</p>
+
+		<h3>Are uploaded files private?</h3>
+		<p><strong>No.</strong> Someone who has a file’s direct address can open it, even when the post it’s in is locked. That’s how WordPress stores uploads.</p>
+
+		<h3>What happens if I deactivate the plugin?</h3>
+		<p>Spaces, posts, profiles and messages stay in bbPress and BuddyPress. <strong>Posts and pages you marked for members become public</strong>, because this plugin is what locks them. Set them to Private or Draft first.</p>
+
+		<h2 id="trouble">When something doesn’t work</h2>
+
+		<h3>New members don’t get their confirmation email</h3>
+		<p>Go to <strong>Community → Overview</strong> and choose <strong>Send me a test email</strong>. If it doesn’t arrive, or lands in spam, connect an email service with a mail plugin. Many hosts block or limit the email WordPress sends by itself.</p>
+
+		<h3>It says “Your community is switched off”</h3>
+		<p>bbPress or BuddyPress isn’t active. Go to <strong>Community</strong> and choose <strong>Turn the community back on</strong>. Nothing is lost while it’s off.</p>
+
+		<h3>It says “Nobody can join right now”</h3>
+		<p>Joining is set to a Gravity Forms form that’s missing or switched off, or one of its two plugins isn’t active. Bring it back, or choose another way to join under <strong>Community → Joining</strong>.</p>
+
+		<h3>The setup guide can’t install a plugin</h3>
+		<p>Some hosts don’t let WordPress install plugins. Add bbPress and BuddyPress the way your host allows, then go back to <strong>Community</strong>. The guide sees what’s there and carries on.</p>
+
+		<h3>Community pages say “Page not found”</h3>
+		<p>Go to <strong>Settings → Permalinks</strong> and choose <strong>Save Changes</strong>. WordPress then rebuilds its list of addresses.</p>
+
+		<h3>Can I change the templates?</h3>
+		<p>Yes. Copy a file from the plugin’s <code>templates/bbpress</code> folder to <code>buddy-ol-pal/bbpress</code> in your theme, or from <code>templates/buddypress</code> to <code>buddy-ol-pal/buddypress</code>.</p>
+
+		<h3>I found a bug, or I have an idea</h3>
+		<p><a href="https://github.com/mattreport/bop-wp/issues">Open an issue on GitHub</a>. Say what you did, what you expected, what happened instead, and which versions of WordPress and PHP you use.</p>
+
+		<h2 id="contribute">Contribute</h2>
+
+		<h3>How can I help?</h3>
+		<p>We’re looking for contributors on <a href="https://github.com/mattreport/bop-wp">GitHub</a>, and you don’t have to write code.</p>
+		<ul>
+			<li>Install it on a test site and <a href="https://github.com/mattreport/bop-wp/issues">tell us what breaks</a>.</li>
+			<li>Try it with your theme and plugins, and report what looks wrong.</li>
+			<li>Fix a bug or improve a feature, and send a pull request.</li>
+			<li>Suggest what your community would need from it.</li>
+		</ul>
+	</main>
+
+	<footer class="foot">A plugin by Matt Medeiros. Check out <a href="https://thewpminute.com/">the WP Minute</a> to listen to his podcast.</footer>
+</body>
+</html>
