@@ -1,0 +1,942 @@
+/*
+ * The community: spaces on the left, a feed of post cards, cards on the right. Replaces bbPress's own stylesheet on the
+ * board pages (inc/frame.php). Colors and fonts come from tokens.css.
+ */
+:root {
+	--b-navy: var(--bopal-navy);
+	--b-navy-3: var(--bopal-navy-3);
+	--b-royal: var(--bopal-royal);
+	--b-signal: var(--bopal-signal);
+	--b-ink-2: var(--bopal-ink-2);
+	--b-ink-3: var(--bopal-ink-3);
+	--b-line: var(--bopal-line);
+	--b-mist: var(--bopal-mist);
+	--b-on-signal: var(--bopal-on-signal);
+	--b-tint: var(--bopal-tint);
+	--b-sans: var(--bopal-sans);
+	--b-serif: var(--bopal-serif);
+}
+.bopal-board, .bopal-discuss, .bopal-discuss-link, .bopal-appbar, .bopal-guestbar, .bopal-tabbar, .bopal-switcher, .bopal-join, .bopal-hello { font-family: var(--b-sans); }
+
+/* ---------- Page ---------- */
+/* The community's own frame (templates/frame-app.php): no theme styles, so the basics are set here. */
+.bopal-frame--app { margin: 0; background: var(--bopal-mist); color: var(--b-navy); font-family: var(--b-sans); -webkit-font-smoothing: antialiased; }
+.bopal-frame--app .bopal-board-main { min-height: calc(100vh - 62px); border-top: 0; }
+.bopal-page :is(.screen-reader-text, .bp-screen-reader-text) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); border: 0; white-space: nowrap; }
+.bopal-skip { position: absolute; left: -9999px; z-index: 100000; padding: 12px 18px; background: #fff; color: var(--b-navy); font: 700 15px/1 var(--b-sans); }
+.bopal-skip:focus { left: 8px; top: 8px; }
+
+/* Between the theme's header and footer (templates/frame-theme.php): the full width, whatever the theme lays out there. */
+.bopal-wrap { flex: 1 1 100%; grid-column: 1 / -1; box-sizing: border-box; width: 100%; min-width: 0; }
+/* Themes style bare tags. These rules outweigh a theme's and give way to every class below. */
+html body :where(.bopal-wrap) div div :is(a, b, button, dd, dl, dt, em, i, input, label, legend, li, ol, p, select, small, span, strong, textarea, ul), html body :where(.bopal-wrap) main :is(a, b, li, ol, p, small, span, strong, ul) { font-family: inherit; }
+/* Some themes style every button with a selector full of :not()s, hence !important. */
+.bopal-wrap :is(.bopal-account__button, .bopal-sheet__tools button) { padding: 0 !important; background-color: transparent !important; box-shadow: none !important; }
+.bopal-wrap .bopal-sheet__tools button { color: var(--b-ink-2) !important; }
+.bopal-wrap .bopal-appbar { color: var(--b-navy); font-size: 16px; line-height: normal; text-align: start; }
+
+/* The top bars: members get bopal-appbar.php, everyone else bopal-guestbar.php. */
+.bopal-appbar, .bopal-guestbar { background: #fff; border-bottom: 1px solid var(--b-line); }
+.bopal-appbar { position: sticky; top: var(--wp-admin--admin-bar--height, 0); z-index: 60; }
+.bopal-appbar__inner, .bopal-guestbar { display: flex; align-items: center; gap: 6px; box-sizing: border-box; height: 62px; margin: 0 auto; padding: 0 24px; }
+.bopal-appbar__inner { max-width: 1240px; }
+.bopal-appbar__home, .bopal-guestbar__name { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--b-navy) !important; font-size: 18px; font-weight: 750; letter-spacing: -.01em; text-decoration: none; }
+.bopal-appbar__home { margin-right: auto; }
+.bopal-appbar__name, .bopal-guestbar__name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bopal-appbar__link { margin-right: 8px; padding: 9px 14px; border-radius: 999px; color: var(--b-ink-2) !important; font-size: 15px; font-weight: 700; text-decoration: none; }
+.bopal-appbar__link:hover { background: var(--b-mist); color: var(--b-navy) !important; }
+.bopal-appbar__link[aria-current] { background: var(--b-navy); color: #fff !important; }
+.bopal-appbar__icon { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--b-navy) !important; }
+.bopal-appbar__icon:hover, .bopal-appbar__icon:active { background: var(--b-mist); }
+.bopal-appbar__title, .bopal-appbar__back, .bopal-appbar__search { display: none; } /* Phones; wide screens have the side navigation. */
+.bopal-appbar__badge { position: absolute; top: 2px; left: 22px; display: grid; place-items: center; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; border: 2px solid #fff; border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal); font: 700 11px/1 var(--b-sans); }
+.bopal-appbar__account { margin-left: 6px; }
+.bopal-appbar :focus-visible, .bopal-guestbar :focus-visible { outline: 3px solid var(--b-royal); outline-offset: 2px; }
+.bopal-logo { flex: none; border-radius: 9px; object-fit: cover; }
+.bopal-logo--letter { display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: calc(var(--size) * .28); background: var(--b-signal); color: var(--b-on-signal); font: 800 calc(var(--size) * .52)/1 var(--b-sans); }
+.bopal-guestbar { justify-content: space-between; }
+.bopal-guestbar__login { flex: none; padding: 9px 16px; border: 1px solid var(--b-line); border-radius: 999px; color: var(--b-navy); font-size: 15px; font-weight: 700; text-decoration: none; }
+.bopal-guestbar__login:hover { border-color: var(--b-navy); }
+
+.bopal-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 0 24px; border: 1px solid var(--b-signal); border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal) !important; font: 700 16px/1.1 var(--b-sans); text-decoration: none; cursor: pointer; }
+.bopal-button:hover { filter: brightness(.95); }
+.bopal-button:focus-visible { outline: 3px solid var(--b-royal); outline-offset: 2px; }
+.bopal-button--quiet { border-color: var(--b-line); background: #fff; color: var(--b-navy) !important; }
+
+/* Join and Confirm your email (templates/buddypress/members): one card in the middle. */
+.bopal-join { box-sizing: border-box; width: min(460px, calc(100% - 32px)); margin: 0 auto; padding: 36px 36px 32px; border: 1px solid var(--b-line); border-radius: 18px; background: #fff; color: var(--b-ink-2); font-size: 16px; line-height: 1.5; }
+.bopal-page--join .bopal-board-main { padding: clamp(24px, 7vh, 72px) 0 72px; }
+.bopal-join h1, .bopal-join h2 { margin: 0 0 8px; color: var(--b-navy); font: 750 28px/1.15 var(--b-sans); letter-spacing: -.02em; text-wrap: balance; }
+.bopal-join__intro { margin: 0 0 24px; }
+.bopal-join form { margin: 24px 0 0; }
+.bopal-join .bopal-button { width: 100%; }
+.bopal-join__foot { margin: 20px 0 0; text-align: center; font-size: 15px; }
+.bopal-join a { color: var(--b-royal); font-weight: 650; }
+.bopal-join__small { color: var(--b-ink-3); font-size: 14px; }
+.bopal-field small.bopal-field__error, small.bopal-field__error { color: #b42318; font-size: 14px; font-weight: 600; }
+.bopal-field--extra fieldset { margin: 0; padding: 0; border: 0; }
+.bopal-join .bp-feedback { display: flex; gap: 8px; margin: 0 0 16px; padding: 10px 14px; border: 0; border-radius: 10px; background: var(--bopal-warm); box-shadow: none; color: var(--bopal-warm-ink); font-size: 14px; }
+.bopal-join .bp-feedback .bp-icon { display: none; }
+.bopal-join .bp-feedback p { margin: 0; padding: 0; }
+
+/* A Gravity Forms Join form. Gravity Forms prints its own colors with an ID selector, hence !important. */
+.bopal-join__form .gform_wrapper.gform-theme { --gf-color-primary: var(--b-navy) !important; --gf-ctrl-btn-bg-color-primary: var(--b-signal) !important; --gf-ctrl-btn-color-primary: var(--b-on-signal) !important; --gf-ctrl-btn-bg-color-hover-primary: var(--b-signal) !important; --gf-ctrl-border-color: var(--b-line); --gf-ctrl-radius: 10px; --gf-ctrl-size: 46px; --gf-font-family-base: var(--b-sans); --gf-font-family-primary: var(--b-sans); --gf-font-family-secondary: var(--b-sans); --gf-ctrl-label-color-primary: var(--b-navy); --gf-field-gap-y: 18px; }
+#register-page .bopal-join__form .gform_button.gform_button { inline-size: 100%; width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal); font: 700 16px/1 var(--b-sans); cursor: pointer; }
+.bopal-join-plan .gchoice { position: relative; padding: 13px 14px 13px 44px; border: 1px solid var(--b-line); border-radius: 12px; }
+.bopal-join-plan .gchoice + .gchoice, .bopal-join-courses .gchoice + .gchoice { margin-top: 8px; }
+.bopal-join-plan .gchoice:has(input:checked) { border-color: var(--b-navy); background: var(--b-tint); }
+.bopal-join-plan .gchoice input { position: absolute; left: 14px; top: 50%; translate: 0 -50%; margin: 0 !important; }
+.bopal-join-plan .gchoice label::before { content: ""; position: absolute; inset: 0; } /* The whole row picks the plan. */
+
+/* The home page for visitors (templates/home.php). */
+.bopal-hello { box-sizing: border-box; width: min(760px, 100%); margin: 0 auto; padding: clamp(40px, 10vh, 104px) 24px 80px; text-align: center; }
+.bopal-hello .bopal-logo { margin: 0 auto 24px; }
+.bopal-hello h1 { margin: 0; font: 750 clamp(36px, 6vw, 56px)/1.05 var(--b-sans); letter-spacing: -.03em; text-wrap: balance; }
+.bopal-hello__tagline { max-width: 34ch; margin: 16px auto 0; color: var(--b-ink-2); font: italic 400 clamp(20px, 2.6vw, 25px)/1.4 var(--b-serif); }
+.bopal-hello__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 32px 0 0; }
+
+.bopal-board-main { background: var(--bopal-mist); border-top: 1px solid var(--bopal-line); }
+.bopal-board { display: grid; grid-template-columns: 232px minmax(0, 1fr) 280px; gap: 32px; box-sizing: border-box; width: 100%; max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; color: var(--b-navy); font-size: 16px; line-height: 1.55; }
+.bopal-board:not(.bopal-board--home) { grid-template-columns: 232px minmax(0, 760px); }
+.bopal-board *, .bopal-board *::before, .bopal-board *::after { box-sizing: border-box; }
+.bopal-board a { color: var(--b-royal); }
+.bopal-board :focus-visible { outline: 3px solid var(--b-royal); outline-offset: 2px; }
+.bopal-board h1, .bopal-board h2, .bopal-board h3 { font-family: var(--b-sans); color: var(--b-navy); letter-spacing: -.01em; }
+
+/* ---------- Spaces ---------- */
+.bopal-board__nav { --top: calc(var(--wp-admin--admin-bar--height, 0px) + 62px + 24px); position: sticky; top: var(--top); align-self: start; max-height: calc(100vh - var(--top) - 24px); overflow-y: auto; }
+.bopal-board__brand { display: block; margin: 0 0 14px; padding: 0 10px; color: var(--b-navy) !important; font: italic 500 28px/1.1 var(--b-serif); text-decoration: none; }
+.bopal-spaces { list-style: none; margin: 0 0 8px; padding: 0; }
+.bopal-spaces__label { margin: 18px 0 6px; padding: 0 10px; color: var(--b-ink-3); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.bopal-spaces__label a { color: inherit !important; text-decoration: none; }
+.bopal-spaces__label a:hover { color: var(--b-navy) !important; }
+.bopal-space { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 10px; border-radius: 10px; color: var(--b-ink-2) !important; font-size: 15px; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.bopal-space:hover { background: #fff; color: var(--b-navy) !important; }
+.bopal-space[aria-current="page"] { background: var(--b-navy); color: #fff !important; }
+.bopal-space__icon { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 7px; background: #fff; border: 1px solid var(--b-line); color: var(--b-ink-3); font-size: 13px; font-weight: 700; overflow: hidden; }
+.bopal-space__icon--img img { width: 100%; height: 100%; object-fit: cover; }
+.bopal-space[aria-current="page"] .bopal-space__icon { border-color: transparent; background: rgba(255, 255, 255, .14); color: #fff; }
+.bopal-space__name { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.bopal-space__count { flex: none; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--b-line); color: var(--b-ink-2); font-size: 12px; font-weight: 700; text-align: center; }
+.bopal-space[aria-current="page"] .bopal-space__count { background: var(--b-signal); color: var(--b-on-signal); }
+
+/* ---------- Headers ---------- */
+.bopal-board__head { display: flex; gap: 20px; align-items: flex-start; margin: 0 0 20px; }
+.bopal-board__head h1 { margin: 2px 0 6px; font-size: clamp(28px, 3.2vw, 36px); line-height: 1.12; font-weight: 750; }
+.bopal-board__thumb { flex: none; width: 112px; height: 112px; border-radius: 14px; object-fit: cover; box-shadow: 0 0 0 1px var(--b-line); }
+/* Course spaces: a compact header (thumbnail, title, links); the course page holds the description. */
+.bopal-board__head--course { align-items: center; }
+.bopal-board__head--course .bopal-board__thumb { width: 80px; height: 80px; border-radius: 12px; }
+.bopal-board__head--course h1 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; }
+.bopal-board__head--course .bopal-board__meta { margin-top: 6px; }
+.bopal-eyebrow { margin: 0; color: var(--b-royal); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.bopal-board__desc { margin: 0; max-width: 60ch; color: var(--b-ink-2); }
+.bopal-board__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 12px 0 0; color: var(--b-ink-3); font-size: 14px; font-weight: 600; }
+.bopal-board__meta a { font-weight: 700; text-decoration: none; }
+.bopal-board__meta a:hover { text-decoration: underline; }
+.bopal-board__meta .subscription-toggle { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-navy) !important; }
+.bopal-back { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: 0 0 12px; color: var(--b-ink-3) !important; font-size: 14px; font-weight: 700; text-decoration: none; }
+.bopal-back:hover { color: var(--b-navy) !important; }
+.bopal-feed__title { margin: 28px 0 12px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--b-ink-3) !important; }
+.bopal-empty { padding: 32px; border: 1px dashed var(--b-line); border-radius: 12px; background: #fff; color: var(--b-ink-3); text-align: center; }
+
+/* ---------- Cards ---------- */
+.bopal-card { position: relative; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; box-shadow: 0 1px 2px rgba(10, 26, 47, .04); }
+.bopal-feed { display: grid; gap: 12px; }
+.bopal-post { padding: 18px 20px 16px; transition: border-color .15s, box-shadow .15s; }
+.bopal-post:hover { border-color: #c5cfdb; box-shadow: 0 6px 20px rgba(10, 26, 47, .07); }
+.bopal-post.is-pinned { border-color: var(--bopal-warm-line); }
+.bopal-post__title { margin: 10px 0 4px; font-size: 19px; line-height: 1.3; font-weight: 700; }
+.bopal-post__title a { color: var(--b-navy) !important; text-decoration: none; }
+.bopal-post__title a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; } /* The whole card opens the post. */
+.bopal-post__title a:focus-visible { outline: none; }
+.bopal-post__title a:focus-visible::after { outline: 3px solid var(--b-royal); outline-offset: 2px; }
+.bopal-post a:not(.bopal-post__title a) { position: relative; z-index: 1; }
+.bopal-post__excerpt { margin: 0; color: var(--b-ink-2); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bopal-post__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 12px; color: var(--b-ink-3); font-size: 13px; font-weight: 600; }
+.bopal-post__replies, .bopal-post__last { display: inline-flex; align-items: center; gap: 6px; }
+.bopal-post__space { color: var(--b-ink-2) !important; font-weight: 700; text-decoration: none; }
+.bopal-post__space:hover { color: var(--b-royal) !important; }
+
+.bopal-byline { display: flex; align-items: center; gap: 10px; }
+.bopal-byline > div { min-width: 0; }
+.bopal-byline__who { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.bopal-byline__when { display: block; flex-basis: 100%; margin: 0; color: var(--b-ink-3) !important; font-size: 13px; font-weight: 500; text-decoration: none; }
+a.bopal-byline__when:hover { text-decoration: underline; }
+.bopal-byline > div .bopal-byline__when { flex-basis: auto; }
+.bopal-name, .bopal-board a.bopal-name { color: var(--b-navy); text-decoration: none; }
+.bopal-board a.bopal-name:hover { text-decoration: underline; }
+
+.bopal-avatar { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden; background: var(--b-navy); color: #fff; font: 700 calc(var(--size) * .36)/1 var(--b-sans); letter-spacing: .02em; }
+.bopal-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bopal-avatar--c1 { background: var(--b-royal); }
+.bopal-avatar--c2 { background: var(--b-navy-3); }
+.bopal-avatar--c3 { background: var(--bopal-warm); color: var(--bopal-warm-ink); }
+
+.bopal-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.bopal-badge--team { background: var(--b-navy); color: #fff; }
+.bopal-badge--supporter { background: var(--bopal-warm); color: var(--bopal-warm-ink); }
+
+.bopal-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.bopal-chip, .bopal-chips--tags a { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 999px; background: var(--b-mist); border: 1px solid var(--b-line); color: var(--b-ink-2) !important; font-size: 13px; font-weight: 600; text-decoration: none; }
+.bopal-chip--lesson { background: var(--b-tint); border-color: #cfdcff; color: var(--b-royal) !important; }
+.bopal-chip--lesson::before { content: ""; width: 0; height: 0; margin-right: 7px; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; }
+.bopal-chip--pin { margin-left: auto; background: var(--bopal-warm); border-color: var(--bopal-warm-line); color: var(--bopal-warm-ink) !important; }
+.bopal-chip:hover, .bopal-chips--tags a:hover { border-color: currentColor; }
+
+/* ---------- A post and its replies ---------- */
+.bopal-thread { padding: 24px 28px; }
+.bopal-thread__title { margin: 16px 0 0; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2; font-weight: 750; }
+.bopal-thread__content, .bopal-reply__content { color: var(--b-ink-2); font-size: 17px; line-height: 1.65; overflow-wrap: anywhere; }
+.bopal-thread__content { margin-top: 12px; }
+.bopal-thread__content > :first-child, .bopal-reply__content > :first-child { margin-top: 0; }
+.bopal-thread__content > :last-child, .bopal-reply__content > :last-child { margin-bottom: 0; }
+.bopal-thread__content blockquote, .bopal-reply__content blockquote { margin: 16px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--b-line); color: var(--b-ink-3); }
+.bopal-thread__content code, .bopal-reply__content code { padding: 1px 5px; border-radius: 5px; background: var(--b-mist); font-size: .9em; }
+.bopal-thread__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--b-line); }
+.bopal-thread__foot .favorite-toggle, .bopal-thread__foot .subscription-toggle { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-navy) !important; font-size: 14px; font-weight: 700; text-decoration: none; }
+.bopal-thread__foot .favorite-toggle:hover, .bopal-thread__foot .subscription-toggle:hover { border-color: var(--b-navy); }
+.bopal-admin-links { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 0 auto; font-size: 13px; }
+.bopal-admin-links a { color: var(--b-ink-3) !important; text-decoration: none; }
+.bopal-admin-links a:hover { color: var(--b-navy) !important; text-decoration: underline; }
+
+.bopal-replies { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; }
+.bopal-reply { display: flex; gap: 12px; padding: 18px 22px; }
+.bopal-replies > li { list-style: none; }
+.bopal-replies > li + li { border-top: 1px solid var(--b-line); }
+/* A reply to a reply: under it, indented, on a thread line. */
+.bopal-replies .bbp-threaded-replies { margin: -6px 0 0 70px; padding: 0 0 6px; border-left: 2px solid var(--b-line); list-style: none; }
+.bopal-replies .bbp-threaded-replies .bopal-reply { padding: 10px 22px 10px 14px; }
+.bopal-replies .bbp-threaded-replies .bopal-avatar { --size: 28px !important; }
+.bopal-reply:target { background: var(--b-tint); }
+.bopal-reply__body { flex: 1; min-width: 0; }
+.bopal-reply .bopal-byline__who { margin-bottom: 4px; }
+.bopal-reply .bopal-byline__when { flex-basis: auto; }
+.bopal-reply__content { font-size: 16px; }
+
+/* ---------- Composer and bbPress forms ---------- */
+.bopal-composer { margin: 0 0 8px; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; box-shadow: 0 1px 2px rgba(10, 26, 47, .04); }
+.bopal-composer > summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; list-style: none; }
+.bopal-composer > summary::-webkit-details-marker { display: none; }
+.bopal-composer__prompt { flex: 1; min-width: 0; padding: 9px 14px; border-radius: 999px; background: var(--b-mist); color: var(--b-ink-3); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bopal-board .button.submit { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal); font: 700 15px/1 var(--b-sans); cursor: pointer; white-space: nowrap; }
+.bopal-board .button.submit:hover { filter: brightness(.95); }
+.bopal-composer[open] > summary { border-bottom: 1px solid var(--b-line); }
+.bopal-composer .bbp-topic-form, .bopal-board .bbp-reply-form { padding: 4px 20px 20px; }
+.bopal-composer .bbp-breadcrumb { display: none; }
+/* On the home feed, pick the space first, then write. */
+.bopal-composer .bbp-form > div { display: flex; flex-direction: column; }
+.bopal-composer .bbp-form > div > p:has(#bbp_forum_id) { order: -1; }
+.bopal-board .bbp-reply-form { margin-top: 16px; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; padding-top: 18px; }
+.bopal-board .bbp-form { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bopal-board .bbp-form > legend { display: none; }
+.bopal-board .bbp-reply-form .bbp-form > legend { display: block; margin: 0 0 8px; padding: 0; font-size: 17px; font-weight: 700; color: var(--b-navy); }
+.bopal-board .bbp-form p { margin: 14px 0 0; }
+.bopal-board .bbp-form label { color: var(--b-ink-2); font-size: 14px; font-weight: 700; }
+.bopal-board .bbp-form label + br { display: none; }
+.bopal-board .bbp-form input[type="text"], .bopal-board .bbp-form select, .bopal-board .bbp-form textarea { display: block; width: 100%; max-width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--b-line); border-radius: 10px; background: #fff; color: var(--b-navy); font: 400 16px/1.5 var(--b-sans); }
+.bopal-board .bbp-form textarea { height: 160px; min-height: 110px; resize: vertical; }
+/* Replies don't take tags; one page of results needs no "Viewing 1 through 8" line. */
+.bopal-board .bbp-reply-form p:has(#bbp_topic_tags), .bopal-board .bbp-pagination-count { display: none; }
+.bopal-board .bbp-form input:focus, .bopal-board .bbp-form select:focus, .bopal-board .bbp-form textarea:focus { border-color: var(--b-royal); outline: 2px solid var(--b-royal); outline-offset: 0; }
+.bopal-board .bbp-form input[type="checkbox"] { width: 18px; height: 18px; margin: 0 8px 0 0; vertical-align: -3px; accent-color: var(--b-royal); }
+.bopal-board .bbp-form input[type="checkbox"] + label { font-weight: 500; }
+.bopal-board .bbp-the-content-wrapper { margin-top: 6px; }
+.bopal-board .quicktags-toolbar { padding: 6px; border: 1px solid var(--b-line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--b-mist); }
+.bopal-board .quicktags-toolbar + textarea, .bopal-board .wp-editor-container textarea { margin-top: 0; border-radius: 0 0 10px 10px; }
+.bopal-board .quicktags-toolbar input.button { min-height: 28px; margin: 2px; padding: 0 9px; border: 1px solid var(--b-line); border-radius: 6px; background: #fff; color: var(--b-ink-2); font: 600 13px var(--b-sans); cursor: pointer; }
+.bopal-board .wp-editor-container { border: 0; }
+.bopal-board .form-allowed-tags, .bopal-board .bbp-template-notice:not(.error) { display: none; }
+.bopal-board .bbp-submit-wrapper { display: flex; justify-content: flex-end; margin-top: 14px; }
+.bopal-board .bbp-template-notice.error, .bopal-board .bbp-template-notice.warning { margin: 12px 0; padding: 10px 14px; border-radius: 10px; background: var(--bopal-warm); color: #8a2d14; font-size: 14px; }
+.bopal-board .bbp-template-notice ul { margin: 0; padding: 0; list-style: none; }
+.bopal-board .bbp-reply-form .bbp-template-notice, .bopal-board .bbp-no-reply { display: none; }
+
+.bopal-board .bbp-pagination { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 0; color: var(--b-ink-3); font-size: 14px; }
+.bopal-board .bbp-pagination-links { display: flex; gap: 4px; }
+.bopal-board .bbp-pagination-links .page-numbers { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--b-line); border-radius: 10px; background: #fff; color: var(--b-navy); font-weight: 700; text-decoration: none; }
+.bopal-board .bbp-pagination-links .current { background: var(--b-navy); border-color: var(--b-navy); color: #fff; }
+
+/* ---------- Right rail ---------- */
+.bopal-board__rail { display: grid; gap: 16px; align-content: start; }
+.bopal-board__rail .bopal-card { padding: 18px 20px; }
+.bopal-board__rail h2 { margin: 0 0 12px; font-size: 16px; font-weight: 750; }
+.bopal-board__rail p { margin: 0 0 8px; color: var(--b-ink-2); font-size: 15px; }
+.bopal-board__rail p:last-child { margin: 0; }
+.bopal-board__rail a { font-weight: 700; text-decoration: none; }
+.bopal-board__rail a:hover { text-decoration: underline; }
+.bopal-rail-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.bopal-rail-list li { display: grid; gap: 6px; }
+.bopal-rail-list a { color: var(--b-navy) !important; font-size: 15px; line-height: 1.3; }
+.bopal-rail-list small { color: var(--b-ink-3); font-size: 13px; }
+.bopal-progress { display: block; height: 6px; border-radius: 999px; background: var(--b-mist); overflow: hidden; }
+.bopal-progress span { display: block; width: var(--p); height: 100%; border-radius: inherit; background: var(--b-royal); }
+.bopal-card--quiet { background: transparent; box-shadow: none; }
+.bopal-rules { margin: 0; padding-left: 20px; color: var(--b-ink-2); font-size: 14px; }
+.bopal-rules li + li { margin-top: 6px; }
+
+/* Newest members. */
+.bopal-rail-people { display: grid; gap: 12px; margin: 0 0 14px; padding: 0; list-style: none; }
+.bopal-rail-people li { display: flex; align-items: center; gap: 10px; }
+.bopal-rail-people li > span:last-child { min-width: 0; line-height: 1.3; }
+.bopal-rail-people a { color: var(--b-navy) !important; font-size: 15px; }
+.bopal-rail-people small { display: block; overflow: hidden; color: var(--b-ink-3); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Courses (templates/courses.php). */
+.bopal-courses { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bopal-course { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; padding: 16px; }
+.bopal-course__image { aspect-ratio: 16 / 9; align-self: start; overflow: hidden; border-radius: 10px; background: linear-gradient(120deg, var(--b-navy) 45%, var(--b-royal)); }
+.bopal-course__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bopal-course h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; }
+.bopal-course h3 a { color: var(--b-navy); text-decoration: none; }
+.bopal-course h3 a:hover { text-decoration: underline; }
+.bopal-course p { margin: 8px 0 0; color: var(--b-ink-3); font-size: 14px; }
+.bopal-course__go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.bopal-course p.bopal-course__go { margin-top: 12px; }
+.bopal-course__go a:not(.bopal-pill) { font-weight: 700; text-decoration: none; }
+@media (max-width: 781px) {
+	.bopal-board--courses .bopal-board__head { display: none; } /* The top bar says Courses. */
+	.bopal-course { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px; }
+	.bopal-course h3 { font-size: 16px; }
+	.bopal-join { padding: 26px 20px 24px; }
+	.bopal-guestbar { height: 56px; padding: 0 16px; }
+}
+
+/* "Course discussions": one card per course space. */
+.bopal-space-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 8px 0 0; padding: 0; list-style: none; }
+.bopal-space-card { display: grid; gap: 4px; padding: 0 0 16px; overflow: hidden; }
+.bopal-space-card img { width: 100%; aspect-ratio: 16/9; height: auto; object-fit: cover; }
+.bopal-space-card a { margin: 10px 16px 0; color: var(--b-navy) !important; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.bopal-space-card a::after { content: ""; position: absolute; inset: 0; }
+.bopal-space-card small { margin: 0 16px; color: var(--b-ink-3); font-size: 13px; }
+.bopal-space-card:hover { border-color: #c5cfdb; box-shadow: 0 6px 20px rgba(10, 26, 47, .07); }
+
+/* ---------- Lessons and course pages ---------- */
+.bopal-discuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin: 40px 0 32px; padding: 20px 24px; border: 1px solid var(--b-line); border-radius: 14px; background: var(--b-tint); }
+.bopal-discuss__text { display: grid; gap: 2px; min-width: 0; flex: 1 1 280px; }
+.bopal-discuss__text strong { color: var(--b-navy); font-size: 18px; }
+.bopal-discuss__text span { color: var(--b-ink-2); font-size: 15px; }
+.bopal-discuss__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.bopal-discuss__more { font-weight: 700; font-size: 15px; }
+.bopal-discuss-link { margin: 14px 0 0; font-size: 15px; }
+.bopal-discuss-link a { font-weight: 700; }
+.bopal-discuss-link span { color: var(--b-ink-3); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+	.bopal-board, .bopal-board:not(.bopal-board--home) { grid-template-columns: 212px minmax(0, 1fr); }
+	.bopal-board__rail { grid-column: 2; }
+}
+@media (max-width: 781px) {
+	.bopal-board, .bopal-board:not(.bopal-board--home) { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 56px; }
+	.bopal-board__nav { position: static; display: flex; align-items: center; gap: 6px; max-height: none; margin: 0 0 18px; padding: 10px 16px; overflow-x: auto; background: #fff; border-bottom: 1px solid var(--b-line); scrollbar-width: none; }
+	.bopal-board__nav::-webkit-scrollbar { display: none; }
+	.bopal-board__brand, .bopal-spaces__label { display: none; }
+	.bopal-spaces { display: contents; }
+	.bopal-spaces li { flex: none; }
+	.bopal-space { min-height: 36px; padding: 4px 12px 4px 5px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; font-size: 14px; white-space: nowrap; }
+	.bopal-space__icon { width: 26px; height: 26px; border-radius: 50%; }
+	.bopal-space__name { display: block; max-width: 190px; text-overflow: ellipsis; }
+	.bopal-space__count { display: none; }
+	.bopal-board__main, .bopal-board__rail { padding: 0 16px; }
+	.bopal-board__rail { grid-column: auto; margin-top: 24px; }
+	.bopal-board__head { gap: 14px; }
+	.bopal-board__thumb { width: 72px; height: 72px; border-radius: 12px; }
+	.bopal-board__head--course { align-items: flex-start; gap: 12px; }
+	.bopal-board__head--course .bopal-board__thumb { width: 52px; height: 52px; border-radius: 10px; }
+	.bopal-board__head--course .bopal-eyebrow { font-size: 12px; }
+	.bopal-board__head--course h1 { margin-bottom: 2px; font-size: 20px; }
+	.bopal-board__head--course .bopal-board__meta { gap: 4px 14px; font-size: 13px; }
+	.bopal-board__head--course .subscription-toggle { min-height: 32px; padding: 0 12px; }
+	.bopal-post { padding: 16px; }
+	.bopal-thread { padding: 18px; }
+	.bopal-reply { padding: 16px; }
+	.bopal-composer .bbp-topic-form, .bopal-board .bbp-reply-form { padding-inline: 16px; }
+	.bopal-discuss { padding: 18px; }
+}
+
+/* ---------- Member profiles (BuddyPress) ---------- */
+/* BuddyPress's own stylesheet stays for messages and settings; these rules win on the profile and its tabs. */
+#buddypress .bopal-board--profile, .bopal-board--profile { margin: 0 auto; }
+.bopal-profile { padding: 0 28px 22px; overflow: hidden; }
+.bopal-profile__cover { height: 112px; margin: 0 -28px; background: radial-gradient(120% 140% at 85% 0%, color-mix(in srgb, var(--b-signal) 45%, transparent), transparent 55%), linear-gradient(120deg, var(--b-navy), var(--b-navy-3) 60%, var(--b-royal)); }
+.bopal-profile__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: -48px; }
+.bopal-profile__top .bopal-avatar { box-shadow: 0 0 0 4px #fff; }
+.bopal-profile__actions { display: flex; gap: 8px; padding-bottom: 4px; }
+.bopal-board a.bopal-pill, .bopal-pill { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-navy); font-size: 14px; font-weight: 700; text-decoration: none; }
+.bopal-board a.bopal-pill:hover { border-color: var(--b-navy); }
+.bopal-board a.bopal-pill--primary { border-color: var(--b-signal); background: var(--b-signal); color: var(--b-on-signal); }
+.bopal-board a.bopal-pill--primary:hover { filter: brightness(.95); }
+.bopal-profile__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 0 0; font-size: 28px; line-height: 1.15; font-weight: 750; }
+.bopal-profile__name .bopal-badge { margin-top: 3px; }
+#buddypress .bopal-profile__name, .bopal-profile__name { margin-bottom: 0; }
+#buddypress .bopal-post__title { margin: 10px 0 4px; }
+#buddypress .bopal-post__excerpt { margin: 0; }
+#buddypress .bopal-board__nav, #buddypress .bopal-board--profile .bp-wrap, #buddypress .bopal-board--profile .bp-navs ul { border: 0; background: transparent; box-shadow: none; }
+.bopal-profile__handle { margin: 2px 0 0; color: var(--b-ink-3); font-size: 15px; }
+.bopal-profile__headline { margin: 10px 0 0; color: var(--b-navy); font-size: 17px; font-weight: 600; }
+.bopal-profile__meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0 0; color: var(--b-ink-3); font-size: 14px; }
+.bopal-profile__meta a { font-weight: 600; text-decoration: none; }
+.bopal-profile__stats { display: flex; gap: 20px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--b-line); list-style: none; color: var(--b-ink-3); font-size: 14px; }
+.bopal-profile__stats strong { color: var(--b-navy); font-size: 16px; }
+
+/* Compact header on the member's own Notifications, Messages and Settings. */
+.bopal-profile--compact { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 14px; padding: 14px 20px; }
+.bopal-profile--compact .bopal-profile__cover, .bopal-profile--compact .bopal-profile__headline, .bopal-profile--compact .bopal-profile__meta, .bopal-profile--compact .bopal-profile__stats { display: none; }
+.bopal-profile--compact .bopal-profile__top { display: contents; }
+.bopal-profile--compact .bopal-profile__top .bopal-avatar { --size: 48px !important; grid-row: span 2; box-shadow: none; }
+.bopal-profile--compact .bopal-profile__actions { grid-column: 3; grid-row: 1 / span 2; padding: 0; }
+.bopal-profile--compact .bopal-profile__name { grid-column: 2; margin: 0; font-size: 20px; }
+.bopal-profile--compact .bopal-profile__handle { grid-column: 2; margin: 0; font-size: 14px; }
+
+/* Tabs: About, Posts, and the member's own Notifications, Messages, Settings. */
+#buddypress .bopal-board--profile .bp-navs { margin: 16px 0 0; padding: 0; background: transparent; border: 0; }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-navs ul[class] { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-navs ul[class] > li { display: block; flex: none; float: none; margin: 0; border: 0; background: transparent; }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-navs ul[class] > li > a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-ink-2); font-size: 14px; font-weight: 700; text-decoration: none; }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-navs ul[class] > li > a:hover { border-color: var(--b-navy); color: var(--b-navy); }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-navs ul[class] > li:is(.selected, .current) > a { border-color: var(--b-navy); background: var(--b-navy); color: #fff; opacity: 1; }
+#buddypress .bopal-board--profile .bp-navs li a span.count, #buddypress .bopal-board--profile .bp-navs li a .count { min-width: 20px; padding: 1px 6px; border: 0; border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal); font-size: 12px; }
+/* Sub-tabs (Unread, Read; Inbox, Sent…) are text tabs on an underline, so only one row reads as pills. */
+#buddypress .bopal-board--profile .bp-subnavs { margin-top: 14px; border-bottom: 1px solid var(--b-line); }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-subnavs ul[class] { gap: 20px; }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-subnavs ul[class] > li > a { min-height: 38px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--b-ink-3); font-size: 14px; white-space: nowrap; }
+#buddypress.buddypress-wrap .bopal-board--profile .bp-subnavs ul[class] > li:is(.selected, .current) > a { border-color: var(--b-signal); background: transparent; color: var(--b-navy); }
+@media (max-width: 781px) {
+	/* Run the rows to the screen edges, like the spaces chips above, so a cut-off pill shows the row scrolls. */
+	#buddypress.buddypress-wrap .bopal-board--profile .bp-navs { margin-inline: -16px; padding: 0; }
+	#buddypress.buddypress-wrap .bopal-board--profile .bp-navs ul[class] { padding-inline: 16px; scroll-padding-inline: 16px; }
+	#buddypress.buddypress-wrap .bopal-board--profile .bp-navs ul[class] > li > a { white-space: nowrap; }
+	#buddypress.buddypress-wrap .bopal-board--profile .bp-subnavs { margin-inline: 0; }
+	#buddypress.buddypress-wrap .bopal-board--profile .bp-subnavs ul[class] { padding-inline: 0; }
+}
+#buddypress .bopal-board--profile .bp-subnavs:not(:has(li + li)) { display: none; } /* A lone "View" tab says nothing. */
+#buddypress .bopal-board--profile .item-body { margin: 16px 0 0; padding: 0; }
+#buddypress .bopal-board--profile .bp-feedback { margin: 0 0 12px; padding: 12px 14px; border: 0; border-radius: 10px; background: var(--b-tint); box-shadow: none; color: var(--b-ink-2); font-size: 14px; }
+#buddypress .bopal-board--profile .bp-feedback .bp-icon { display: none; }
+
+/* About: the About field as text; the header already shows headline, location and website. */
+#buddypress .bopal-board--profile .profile.public .screen-heading, #buddypress .bopal-board--profile .profile-group-title { display: none; }
+#buddypress .bopal-board--profile .profile.public .bp-widget { margin: 0; padding: 20px 24px; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; }
+#buddypress .bopal-board--profile .profile.public .bp-widget:not(:has(tr:not(.field_headline, .field_location, .field_website, .field_name))) { display: none; } /* Nothing left to show. */
+#buddypress .bopal-board--profile .profile-fields { margin: 0; border: 0; }
+#buddypress .bopal-board--profile .profile-fields tr { display: block; background: transparent; }
+#buddypress .bopal-board--profile .profile-fields tr:is(.field_headline, .field_location, .field_website, .field_name) { display: none; }
+#buddypress .bopal-board--profile .profile-fields td { display: block; padding: 0; border: 0; background: transparent; }
+#buddypress .bopal-board--profile .profile-fields td.label { margin: 0 0 6px; color: var(--b-ink-3); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+#buddypress .bopal-board--profile .profile-fields td.data { color: var(--b-ink-2); font-size: 17px; line-height: 1.6; }
+#buddypress .bopal-board--profile .profile-fields td.data p { margin: 0; }
+
+/* Edit profile, settings and other forms. */
+#buddypress .bopal-board--profile .standard-form { padding: 20px 24px; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; }
+#buddypress .bopal-board--profile .standard-form label, #buddypress .bopal-board--profile .standard-form legend { color: var(--b-navy); font-size: 14px; font-weight: 700; }
+#buddypress .bopal-board--profile .standard-form :is(input[type="text"], input[type="url"], input[type="email"], input[type="password"], textarea, select) { width: 100%; padding: 10px 12px; border: 1px solid var(--b-line); border-radius: 10px; background: #fff; color: var(--b-navy); font: 400 16px/1.5 var(--b-sans); }
+#buddypress .bopal-board--profile .standard-form :is(input, textarea, select):focus { border-color: var(--b-royal); outline: 2px solid var(--b-royal); outline-offset: 0; }
+#buddypress .bopal-board--profile :is(input[type="submit"], button.button, .button) { min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal); font: 700 15px/1 var(--b-sans); cursor: pointer; }
+/* Profile fields are plain labelled inputs. Only logged-in members see profiles, so per-field visibility adds nothing. */
+#buddypress .bopal-board--profile .editfield { margin: 0 0 20px; padding: 0; background: transparent; border: 0; }
+#buddypress .bopal-board--profile :is(.field-visibility-settings, .field-visibility-settings-toggle, .field-visibility-settings-notoggle) { display: none; }
+#buddypress .bopal-board--profile .standard-form p.description { margin: 6px 0 0; padding: 0; background: transparent; border: 0; color: var(--b-ink-3); font-size: 14px; }
+#buddypress .bopal-board--profile .item-body h2.screen-heading { margin: 0 0 12px; color: var(--b-navy); font: 700 20px/1.3 var(--b-sans); }
+/* The profile view needs no View / Details / Photo row: the header's Edit profile button opens them. */
+#buddypress .bopal-board--profile .bp-subnavs:has(#public-personal-li.current) { display: none; }
+/* Profile photo: one Upload tab says nothing; the drop zone is the control. */
+#buddypress .bopal-board--profile .bp-avatar-nav { display: none; }
+#buddypress .bopal-board--profile #avatar-upload-form { padding: 0; background: transparent; border: 0; }
+#buddypress .bopal-board--profile .avatar-crop-management { display: grid; justify-items: center; gap: 16px; margin-top: 20px; }
+#buddypress .bopal-board--profile #avatar-crop-pane { border-radius: 50%; }
+#buddypress .bopal-board--profile #avatar-crop-actions { margin: 0; }
+#buddypress .bopal-board--profile .drag-drop #drag-drop-area { border: 2px dashed var(--b-line); border-radius: 14px; background: #fff; }
+#buddypress .bopal-board--profile .bp-feedback .bp-help-text { font-style: normal; }
+/* A new member's first steps on the community home, and the empty About tab. */
+.bopal-start { margin: 0 0 16px; padding: 18px 20px; border-color: color-mix(in srgb, var(--b-royal) 25%, var(--b-line)); background: var(--b-tint); }
+.bopal-start h2 { margin: 0 0 10px; color: var(--b-navy); font: 700 16px/1.3 var(--b-sans); }
+.bopal-start ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: bopal-start; }
+.bopal-start li { counter-increment: bopal-start; }
+.bopal-start a { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #fff; color: var(--b-navy) !important; text-decoration: none; }
+.bopal-start a::before { content: counter(bopal-start); display: grid; grid-row: span 2; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--b-signal); color: var(--b-on-signal); font-size: 14px; font-weight: 700; }
+.bopal-start strong { font-size: 15px; }
+.bopal-start span { color: var(--b-ink-3); font-size: 14px; }
+#buddypress .bopal-empty-profile, .bopal-empty-profile { display: grid; border-radius: 14px; justify-items: start; gap: 12px; margin: 0 0 16px; padding: 18px 20px; }
+.bopal-empty-profile p { margin: 0; color: var(--b-ink-2); font-size: 15px; line-height: 1.5; }
+.bopal-empty-profile strong { display: block; color: var(--b-navy); font-size: 16px; }
+
+/* Notifications: a plain list, newest first; no filter menu, checkboxes or bulk actions. */
+#buddypress .bopal-board--profile :is(#subnav-filters, .secondary-nav-more, .primary-nav-more, .notifications-options-nav, .bp-pagination .pag-count) { display: none; }
+#buddypress .bopal-board--profile #notifications-bulk-management { padding: 0; background: transparent; border: 0; }
+#buddypress .bopal-board--profile table.notifications { display: block; overflow: hidden; margin: 0; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; }
+#buddypress .bopal-board--profile table.notifications :is(thead, td:first-child, .bulk-select-check) { display: none; }
+#buddypress .bopal-board--profile table.notifications tbody { display: block; }
+#buddypress .bopal-board--profile table.notifications tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 14px 18px; border-bottom: 1px solid var(--b-line); background: #fff; }
+#buddypress .bopal-board--profile table.notifications tr:last-child { border-bottom: 0; }
+#buddypress .bopal-board--profile table.notifications td { display: block; padding: 0; border: 0; background: transparent; }
+#buddypress .bopal-board--profile table.notifications .notification-description { flex: 1 1 220px; font-size: 16px; }
+#buddypress .bopal-board--profile table.notifications .notification-description a { color: var(--b-navy); font-weight: 700; text-decoration: none; }
+#buddypress .bopal-board--profile table.notifications .notification-description a:hover { text-decoration: underline; }
+#buddypress .bopal-board--profile table.notifications .notification-since { color: var(--b-ink-3); font-size: 13px; }
+#buddypress .bopal-board--profile table.notifications .notification-actions { display: flex; gap: 10px; margin-left: auto; color: transparent; font-size: 13px; }
+#buddypress .bopal-board--profile table.notifications .notification-actions a { color: var(--b-ink-3); text-decoration: none; }
+
+/* @mention suggestions (BuddyPress) while typing in a post or reply. */
+.atwho-view { max-width: calc(100vw - 32px); margin-top: 4px; padding: 6px; overflow: hidden; border: 1px solid var(--bopal-line); border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgba(10, 26, 47, .14); font-family: var(--bopal-sans); }
+.atwho-view ul { margin: 0; padding: 0; list-style: none; }
+.atwho-view ul li { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; color: var(--bopal-ink-2); font-size: 15px; }
+.atwho-view ul li img { display: none; }
+.atwho-view ul li small { order: -1; color: var(--bopal-navy); font-size: 15px; font-weight: 700; }
+.atwho-view ul li .username { margin-left: auto; color: var(--bopal-ink-3); font-size: 13px; }
+.atwho-view ul li strong { color: inherit; font-weight: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.atwho-view .cur, .atwho-view ul li:hover { background: var(--bopal-tint); }
+
+/* ---------- Search ---------- */
+.bopal-search { position: relative; display: flex; align-items: center; margin: 0 0 14px; }
+.bopal-search svg { position: absolute; left: 12px; color: var(--b-ink-3); pointer-events: none; }
+:is(#buddypress, .bopal-board) .bopal-search input[type="search"] { width: 100%; min-height: 40px; padding: 8px 12px 8px 36px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-navy); font: 400 15px/1.4 var(--b-sans); -webkit-appearance: none; appearance: none; }
+:is(#buddypress, .bopal-board) .bopal-search input[type="search"]:focus { border-color: var(--b-royal); outline: 2px solid var(--b-royal); outline-offset: 0; }
+.bopal-board__main > .bopal-search { margin: -4px 0 8px; }
+.bopal-board__main > :is(#buddypress, .bopal-board) .bopal-search input[type="search"] { min-height: 48px; font-size: 16px; }
+.bopal-spaces__search { display: none; }
+.bopal-post--reply .bopal-post__title::before { content: "Re: "; color: var(--b-ink-3); }
+@media (max-width: 781px) {
+	.bopal-board__nav > .bopal-search { display: none; }
+	.bopal-spaces__search { display: block; }
+	.bopal-board__head--search h1 { font-size: 24px; }
+	.bopal-profile { padding: 0 18px 18px; }
+	.bopal-profile__cover { height: 88px; margin: 0 -18px; }
+	.bopal-profile__top { margin-top: -40px; }
+	.bopal-profile__top .bopal-avatar { --size: 80px !important; }
+	.bopal-profile--compact { padding: 12px 16px; }
+	.bopal-profile--compact .bopal-profile__top .bopal-avatar { --size: 44px !important; }
+	.bopal-profile__name { font-size: 24px; }
+	#buddypress .bopal-board--profile .bp-navs { margin-inline: -16px; padding-inline: 16px; }
+	/* The formatting buttons stay on one scrolling row, so the writing area starts higher. */
+	.bopal-board .quicktags-toolbar { display: flex; overflow-x: auto; scrollbar-width: none; }
+	.bopal-board .quicktags-toolbar input.button { flex: none; }
+}
+
+/* ---------- Post and reply sheets (form-topic.php, form-reply.php) ---------- */
+.bopal-composer[open] > summary { border-bottom: 1px solid var(--b-line); }
+.bopal-sheet { display: flex; flex-direction: column; background: #fff; border-radius: 0 0 14px 14px; }
+.bopal-sheet__bar { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px 8px 16px; border-bottom: 1px solid var(--b-line); }
+.bopal-sheet__cancel { flex: none; padding: 8px 4px; border: 0; background: none; color: var(--b-ink-2); font: 600 15px var(--b-sans); cursor: pointer; }
+.bopal-sheet__where { flex: 1; min-width: 0; display: flex; justify-content: center; color: var(--b-navy); font-size: 15px; font-weight: 700; }
+.bopal-sheet__where > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bopal-board .bopal-sheet__where select { width: auto; max-width: 100%; min-height: 36px; margin: 0; padding: 0 30px 0 12px; border: 1px solid var(--b-line); border-radius: 999px; background-color: var(--b-mist); color: var(--b-navy); font: 700 14px var(--b-sans); text-overflow: ellipsis; }
+.bopal-sheet__post { flex: none; min-height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal); font: 700 15px var(--b-sans); cursor: pointer; }
+.bopal-sheet__post:disabled { background: var(--b-line); color: var(--b-ink-3); cursor: default; }
+.bopal-sheet__quote { display: flex; align-items: flex-start; gap: 8px; margin: 14px 16px 0; padding: 8px 10px 8px 12px; border-left: 3px solid var(--b-royal); border-radius: 8px; background: var(--b-tint); color: var(--b-ink-2); font-size: 14px; line-height: 1.45; }
+.bopal-sheet__quote[hidden] { display: none; }
+.bopal-sheet__quote > span { flex: 1; min-width: 0; }
+.bopal-sheet__quote strong { color: var(--b-navy); }
+.bopal-sheet__unquote { flex: none; width: 24px; height: 24px; border: 0; border-radius: 50%; background: none; color: var(--b-ink-3); font-size: 20px; line-height: 1; cursor: pointer; }
+.bopal-board .bopal-sheet .bopal-sheet__title, .bopal-board .bopal-sheet .bopal-sheet__text { display: block; width: 100%; margin: 0; padding: 14px 16px 0; border: 0; border-radius: 0; background: none; color: var(--b-navy); font-family: var(--b-sans); outline: 0; box-shadow: none; }
+.bopal-board .bopal-sheet .bopal-sheet__title { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.bopal-board .bopal-sheet .bopal-sheet__text { min-height: 150px; padding-bottom: 14px; font-size: 16px; line-height: 1.55; resize: vertical; }
+.bopal-sheet :is(.bopal-sheet__title, .bopal-sheet__text)::placeholder { color: var(--b-ink-3); }
+.bopal-sheet__tools { display: flex; gap: 2px; padding: 6px 10px; border-top: 1px solid var(--b-line); background: var(--b-mist); }
+.bopal-sheet__tools[hidden] { display: none; }
+.bopal-sheet__tools button { display: grid; place-items: center; min-width: 40px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--b-ink-2); font: 700 17px var(--b-sans); cursor: pointer; }
+.bopal-sheet__tools button:hover { background: #fff; color: var(--b-navy); }
+.bopal-sheet__option { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 16px 14px; color: var(--b-ink-3); font-size: 14px; }
+.bopal-sheet__option input { width: 18px; height: 18px; margin: 0; accent-color: var(--b-royal); }
+.bopal-sheet .bbp-template-notice { margin: 12px 16px 0; }
+.bopal-composer--reply { margin-top: 16px; }
+
+/* ---------- Actions on posts and replies: 👍, Reply, Follow, "…" ---------- */
+.bopal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.bopal-reply .bopal-actions { margin-top: 8px; gap: 6px 16px; }
+.bopal-like { display: inline-flex; margin: 0; }
+.bopal-post .bopal-like { position: relative; z-index: 1; }
+.bopal-like__button { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-ink-2); font: 700 13px var(--b-sans); cursor: pointer; }
+.bopal-like__button:hover { border-color: var(--b-navy); }
+.bopal-like__button[aria-pressed="true"] { border-color: var(--b-royal); background: var(--b-tint); color: var(--b-royal); }
+.bopal-like__count:empty { display: none; }
+.bopal-actions__reply, .bopal-actions .bbp-reply-to-link { color: var(--b-ink-3) !important; font-size: 14px; font-weight: 700; text-decoration: none; }
+.bopal-actions__reply:hover, .bopal-actions .bbp-reply-to-link:hover { color: var(--b-navy) !important; }
+.bopal-thread__foot.bopal-actions .subscription-toggle { min-height: 30px; padding: 0 12px; font-size: 13px; }
+.bopal-more { position: relative; margin-left: auto; }
+.bopal-more > summary { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--b-ink-3); list-style: none; cursor: pointer; }
+.bopal-more > summary::-webkit-details-marker { display: none; }
+.bopal-more > summary:hover, .bopal-more[open] > summary { background: var(--b-mist); color: var(--b-navy); }
+.bopal-more__menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; min-width: 160px; padding: 6px; border: 1px solid var(--b-line); border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(10, 26, 47, .14); }
+.bopal-more__menu a { display: block; padding: 8px 10px; border: 0 !important; border-radius: 8px; background: none !important; color: var(--b-navy) !important; font-size: 14px; font-weight: 600; text-decoration: none; }
+.bopal-more__menu a:hover { background: var(--b-mist) !important; }
+
+/* ---------- Feed tabs: Latest, Unanswered, Following ---------- */
+.bopal-feed-tabs { display: flex; gap: 22px; margin: 22px 0 12px; border-bottom: 1px solid var(--b-line); }
+.bopal-feed-tabs a { margin-bottom: -1px; padding: 0 2px 9px; border-bottom: 2px solid transparent; color: var(--b-ink-3) !important; font-size: 15px; font-weight: 700; text-decoration: none; }
+.bopal-feed-tabs a[aria-current] { border-color: var(--b-signal); color: var(--b-navy) !important; }
+
+/* ---------- Phones: the community as an app (bopal-appbar.php, bopal-tabbar.php) ---------- */
+.bopal-tabbar { display: none; }
+@media (max-width: 781px) {
+	body.bopal-app .wp-site-blocks > :is(header, footer).wp-block-template-part { display: none; }
+	body.bopal-app { padding-bottom: calc(64px + env(safe-area-inset-bottom)); background: var(--bopal-mist); }
+	body.bopal-app .bopal-board-main { border-top: 0; }
+
+	.bopal-appbar__inner { gap: 4px; height: 56px; padding: 0 8px 0 12px; }
+	.bopal-appbar__name, .bopal-appbar__link, .bopal-appbar__messages, .bopal-appbar__home.has-back { display: none; }
+		.bopal-appbar__home { margin-right: 0; }
+	.bopal-appbar__home .bopal-logo { --size: 30px !important; width: 30px; height: 30px; }
+	.bopal-appbar__back, .bopal-appbar__search { display: grid; }
+	.bopal-appbar__title { flex: 1; min-width: 0; margin-left: 6px; color: var(--b-navy) !important; font-size: 18px; font-weight: 750; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.bopal-appbar__account { margin-left: 4px; }
+	.bopal-appbar__account .bopal-account__button { padding: 0; }
+	.bopal-appbar__account .bopal-avatar { --size: 32px !important; }
+
+	.bopal-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: space-around; height: calc(60px + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--b-line); font-family: var(--b-sans); }
+	.bopal-tabbar__tab { display: grid; justify-items: center; gap: 2px; min-width: 60px; color: var(--b-ink-3) !important; font-size: 11px; font-weight: 600; text-decoration: none; }
+	.bopal-tabbar__tab[aria-current] { color: var(--b-navy) !important; font-weight: 750; }
+	.bopal-tabbar__icon { position: relative; display: grid; place-items: center; height: 26px; }
+	.bopal-tabbar__icon .bopal-appbar__badge { top: -4px; right: -12px; }
+	.bopal-tabbar__new { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--b-signal); color: var(--b-on-signal) !important; box-shadow: 0 4px 12px color-mix(in srgb, var(--b-signal) 35%, transparent); }
+
+	/* The top bar says where you are, so the board's own spaces row sits right under it. */
+	body.bopal-app .bopal-board { padding-top: 0; }
+	.bopal-board__head--returning { display: none; }
+	.bopal-feed-tabs { margin-top: 14px; }
+
+	/* A post: "Write a reply…" pinned where the tab bar would be. */
+	body.bopal-app--post .bopal-composer--reply:not([open]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; margin: 0; padding-bottom: env(safe-area-inset-bottom); border-width: 1px 0 0; border-radius: 0; box-shadow: none; }
+	body.bopal-app--post .bopal-composer--reply > summary { padding: 10px 12px; }
+	body.bopal-app--post .bopal-back { display: none; } /* The top bar's Back does this. */
+
+	/* An open sheet fills the screen above the keyboard (assets/community.js sizes it to what the keyboard leaves). */
+	.bopal-composer[open] > .bopal-sheet { position: fixed; top: 0; left: 0; z-index: 1000; width: 100%; height: 100dvh; border-radius: 0; overflow-y: auto; overscroll-behavior: contain; }
+	.bopal-composer[open] > .bopal-sheet .bopal-sheet__bar { position: sticky; top: 0; z-index: 1; background: #fff; }
+	.bopal-board .bopal-composer[open] > .bopal-sheet .bopal-sheet__text { flex: 1 0 120px; resize: none; }
+	.bopal-composer[open] > .bopal-sheet .bopal-sheet__tools { position: sticky; bottom: 0; }
+	html.bopal-sheet-open, html.bopal-sheet-open body { overflow: hidden; }
+	.atwho-view { z-index: 1100 !important; }
+	.bopal-replies .bbp-threaded-replies { margin-left: 48px; }
+	.bopal-replies .bbp-threaded-replies .bopal-reply { padding-right: 16px; }
+}
+@media (max-width: 781px) {
+	body.bopal-app .bopal-spaces__search { display: none; } /* Search is in the top bar. */
+}
+@media (max-width: 781px) {
+	body.bopal-app--post .bopal-board__nav { display: none; } /* On a post, the top bar's Back leads to its space. */
+	body.bopal-app--post .bopal-board__main { padding-top: 16px; }
+}
+.bopal-board ol.bopal-replies, .bopal-board .bopal-replies ol { padding-left: 0; list-style: none; }
+.bopal-board .bopal-replies li { margin: 0; list-style: none; }
+.bopal-board .bopal-replies li::marker { content: none; }
+
+/* ---------- Inbox (notifications-loop.php) ---------- */
+#buddypress .bopal-board--profile .bp-subnavs:has(#notifications-my-notifications-personal-li) { display: none; } /* One list: Unread and Read are the dot. */
+.bopal-inbox { margin: 0; padding: 0; overflow: hidden; list-style: none; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; }
+.bopal-inbox__item + .bopal-inbox__item { border-top: 1px solid var(--b-line); }
+.bopal-inbox__item a { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; color: var(--b-ink-2) !important; text-decoration: none; }
+.bopal-inbox__item a:hover { background: var(--b-mist); }
+.bopal-inbox__item.is-new a { background: color-mix(in srgb, var(--b-tint) 70%, #fff); }
+.bopal-inbox__text { flex: 1; min-width: 0; font-size: 15px; line-height: 1.45; }
+.bopal-inbox__text strong { color: var(--b-navy); }
+.bopal-inbox__text time { display: block; margin-top: 2px; color: var(--b-ink-3); font-size: 13px; }
+.bopal-inbox__dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--b-royal); }
+@media (max-width: 781px) {
+	.bopal-appbar__badge { top: 2px; right: -2px; min-width: 17px; height: 17px; padding: 0 4px; font-size: 10px; }
+	.bopal-tabbar__icon .bopal-appbar__badge { top: -5px; right: -14px; }
+	/* Profiles: the top and tab bars do the navigating; a member's own Inbox, Messages and Settings start with their content. */
+	.bopal-board--profile .bopal-board__nav, .bopal-board--profile .bopal-profile--compact { display: none; }
+	.bopal-board--profile .bopal-board__main { padding-top: 16px; }
+}
+@media (max-width: 781px) {
+	.bopal-appbar__icon .bopal-appbar__badge { top: 2px; left: 23px; right: auto; }
+	.bopal-tabbar__icon .bopal-appbar__badge { top: -7px; left: 13px; right: auto; }
+}
+.bopal-sheet__quote:not([data-bopal-quote]) { display: block; } /* "Asking about the lesson …" is one line of text. */
+
+/* ---------- Your spaces (bopal-nav.php), All spaces and the switcher (bopal-spaces-list.php) ---------- */
+/* Something new since the member last opened a space: an orange dot. */
+.bopal-space__new { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--b-signal); }
+.bopal-space[aria-current="page"] .bopal-space__new { display: none; }
+.bopal-spaces--mine { display: none; }
+@media (max-width: 781px) {
+	/* Phones: the row holds Home, the member's own spaces and All spaces; everything is one tap away in the switcher. */
+	.bopal-board__nav .bopal-spaces--all { display: none; }
+	.bopal-board__nav .bopal-spaces--mine { display: contents; }
+	.bopal-space--all { gap: 6px; padding: 4px 14px; border-style: dashed; color: var(--b-royal) !important; }
+	.bopal-space--all[aria-current="page"] { border-style: solid; }
+	.bopal-space .bopal-space__new { margin-left: -2px; }
+	.bopal-appbar__title { display: flex; align-items: center; gap: 2px; }
+	.bopal-appbar__title > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+	.bopal-appbar__title > svg { flex: none; color: var(--b-ink-3); }
+}
+
+.bopal-board__head--spaces h1 { margin: 0; }
+.bopal-spacelist { font-family: var(--b-sans); }
+.bopal-spacelist ul { margin: 0 0 8px; padding: 0; list-style: none; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; overflow: hidden; }
+.bopal-spacelist__group { margin: 22px 4px 8px; color: var(--b-ink-3); font: 700 12px/1.2 var(--b-sans); letter-spacing: .08em; text-transform: uppercase; }
+.bopal-spacelist__group:first-child { margin-top: 4px; }
+.bopal-spacelist__row { display: flex; align-items: center; margin: 0; }
+.bopal-spacelist__row + .bopal-spacelist__row { border-top: 1px solid var(--b-line); }
+.bopal-spacelist__link { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; min-height: 60px; padding: 10px 4px 10px 14px; color: var(--b-navy) !important; text-decoration: none; }
+.bopal-spacelist__row:hover, .bopal-spacelist__row:has([aria-current]) { background: var(--b-tint); }
+.bopal-spacelist .bopal-space__icon { width: 36px; height: 36px; border-radius: 10px; font-size: 15px; }
+.bopal-spacelist__text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.bopal-spacelist__name { overflow: hidden; font-size: 16px; font-weight: 700; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.bopal-spacelist__meta { color: var(--b-ink-3); font-size: 13px; line-height: 1.3; }
+.bopal-spacelist__meta .bopal-progress { max-width: 160px; height: 4px; margin-top: 5px; }
+.bopal-spacelist__new { flex: none; min-width: 22px; padding: 2px 7px; border-radius: 999px; background: var(--b-signal); color: var(--b-on-signal); font-size: 12px; font-weight: 750; text-align: center; }
+.bopal-pin { flex: none; margin: 0; }
+.bopal-pin__button { display: grid; place-items: center; width: 48px; height: 60px; padding: 0; border: 0; background: none; color: var(--b-ink-3); cursor: pointer; }
+.bopal-pin__button svg { fill: none; }
+.bopal-pin__button[aria-pressed="true"] { color: var(--b-signal); }
+.bopal-pin__button[aria-pressed="true"] svg { fill: currentColor; }
+.bopal-spacelist__note { margin: 14px 4px 0; color: var(--b-ink-3); font-size: 14px; }
+.bopal-spacelist__note a { color: var(--b-royal) !important; font-weight: 650; }
+
+/* The switcher: a sheet from the top bar's title, rising from the bottom like a phone menu. */
+.bopal-switcher { box-sizing: border-box; width: 100%; max-width: 560px; max-height: 86dvh; margin: auto auto 0; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 18px 18px 0 0; background: var(--b-mist); color: var(--b-navy); overflow-y: auto; overscroll-behavior: contain; }
+.bopal-switcher::backdrop { background: rgba(10, 26, 47, .45); }
+.bopal-switcher[open] { animation: bopal-rise .2s ease-out; }
+@keyframes bopal-rise { from { transform: translateY(40px); opacity: .6; } }
+.bopal-switcher__bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; margin: 0 -16px 8px; padding: 14px 8px 10px 20px; background: var(--b-mist); }
+.bopal-switcher__bar::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 999px; background: var(--b-line); }
+.bopal-switcher__bar h2 { margin: 0; font: 750 18px/1.2 var(--b-sans); }
+.bopal-switcher__bar form { margin: 0; }
+.bopal-switcher__close { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--b-navy); cursor: pointer; }
+.bopal-switcher__home { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 0 6px; padding: 8px 14px; border: 1px solid var(--b-line); border-radius: 14px; background: #fff; color: var(--b-navy) !important; font-size: 16px; font-weight: 700; text-decoration: none; }
+.bopal-switcher__home .bopal-space__icon { width: 36px; height: 36px; border-radius: 10px; }
+.bopal-switcher__home[aria-current] { background: var(--b-navy); color: #fff !important; }
+.bopal-switcher__home[aria-current] .bopal-space__icon { border-color: transparent; background: rgba(255, 255, 255, .14); color: #fff; }
+html:has(.bopal-switcher[open]) { overflow: hidden; }
+
+/* ---------- Edit profile: the one account screen (templates/buddypress/members/single/profile/edit.php) ---------- */
+/* Settings and the Profile / Details / Photo sub-tabs all lead to this screen now (inc/profiles.php). */
+#buddypress .bopal-board--profile #settings-personal-li,
+#buddypress .bopal-board--profile .bp-subnavs:has(#edit-personal-li.current),
+#buddypress .bopal-board--profile .bp-subnavs :is(#general-personal-li, #notifications-personal-li, #profile-personal-li) { display: none; }
+/* Editing isn't the About tab, so no tab looks selected. */
+#buddypress.buddypress-wrap .bopal-board--profile:has(.bopal-account-screen) .bp-navs ul[class] > li.selected > a { border-color: var(--b-line); background: #fff; color: var(--b-ink-2); }
+.bopal-account-screen { display: grid; gap: 16px; max-width: 640px; }
+#buddypress .bopal-account-screen h2.screen-heading { margin: 4px 0 0; font-size: 22px; }
+#buddypress .bopal-account-card, .bopal-account-card { margin: 0; padding: 20px 22px; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; }
+#buddypress .bopal-account-card h3, .bopal-account-card h3 { margin: 0; color: var(--b-navy); font: 750 17px/1.3 var(--b-sans); }
+.bopal-account-card__note { margin: 2px 0 16px; color: var(--b-ink-3); font-size: 14px; }
+.bopal-account-card > .bopal-account-card__note:last-child { margin: 12px 0 0; }
+.bopal-account-form { display: grid; gap: 16px; }
+.bopal-field { display: grid; gap: 6px; margin: 0 0 16px; }
+.bopal-field:last-child { margin-bottom: 0; }
+.bopal-field > span { color: var(--b-navy); font-size: 14px; font-weight: 700; }
+#buddypress .bopal-field :is(input, textarea), .bopal-field :is(input, textarea) { box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid var(--b-line); border-radius: 10px; background: #fff; color: var(--b-navy); font: 400 16px/1.5 var(--b-sans); }
+#buddypress .bopal-field :is(input, textarea):focus { border-color: var(--b-royal); outline: 2px solid var(--b-royal); outline-offset: 0; }
+.bopal-field textarea { resize: vertical; min-height: 104px; }
+.bopal-field small { color: var(--b-ink-3); font-size: 13px; }
+.bopal-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; margin: 0 0 16px; }
+.bopal-field-row .bopal-field { margin: 0; }
+.bopal-account-form.js-ready .bopal-field--current:not(.is-needed) { display: none; }
+.bopal-field--current.is-needed input { border-color: var(--b-signal); }
+/* Email alerts: one row per alert with a switch, like a phone's settings. */
+.bopal-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin: 0; border-top: 1px solid var(--b-line); color: var(--b-navy); font-size: 16px; cursor: pointer; }
+.bopal-account-card h3 + .bopal-switch { margin-top: 10px; }
+#buddypress .bopal-switch input, .bopal-switch input { appearance: none; border: 0; flex: none; position: relative; width: 46px; height: 28px; margin: 0; border-radius: 999px; background: var(--b-line); cursor: pointer; transition: background .15s ease; }
+.bopal-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(10, 26, 47, .25); transition: transform .15s ease; }
+.bopal-switch input:checked { background: var(--b-royal) !important; }
+.bopal-switch input:checked::after { transform: translateX(18px); }
+.bopal-switch input:focus-visible { outline: 2px solid var(--b-royal); outline-offset: 2px; }
+/* Photo: today's photo, then BuddyPress's uploader and crop. */
+.bopal-account-photo__now { display: flex; align-items: center; gap: 16px; margin: 12px 0 14px; }
+.bopal-account-photo__now p { margin: 0; color: var(--b-ink-3); font-size: 14px; line-height: 1.45; }
+#buddypress .bopal-account-photo #avatar-upload-form { padding: 0; background: transparent; border: 0; }
+#buddypress .bopal-account-photo .drag-drop #drag-drop-area { min-height: 0; padding: 18px 12px; }
+#buddypress .bopal-account-photo .drag-drop .drag-drop-inside { margin: 0; }
+#buddypress .bopal-account-photo .drag-drop .drag-drop-inside p { margin: 4px 0; color: var(--b-ink-3); font-size: 14px; }
+#buddypress .bopal-account-photo .drag-drop .drag-drop-inside p.drag-drop-info { color: var(--b-navy); font-size: 15px; font-weight: 700; }
+#buddypress .bopal-account-photo .drag-drop-buttons input { min-height: 38px; padding: 0 16px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-navy); font: 700 14px/1 var(--b-sans); }
+#buddypress .bopal-account-photo p.warning { display: none; } /* Points to a Delete tab; Remove photo sits right below. */
+.bopal-account-photo__remove { margin: 10px 0 0; font-size: 14px; }
+.bopal-account-photo__remove a { color: var(--b-ink-3) !important; }
+/* Save: in view at the bottom of the screen while scrolling the form. */
+.bopal-account-save { position: sticky; bottom: 0; z-index: 5; margin: 0 -4px; padding: 12px 4px; background: linear-gradient(transparent, var(--b-mist) 30%); }
+#buddypress .bopal-account-save__button, .bopal-account-save__button { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--b-signal); color: var(--b-on-signal); font: 750 16px/1 var(--b-sans); cursor: pointer; }
+.bopal-account-save__button:hover { filter: brightness(.96); }
+.bopal-account-more { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 4px 4px 8px; font-size: 14px; }
+.bopal-account-more a { color: var(--b-ink-3) !important; font-weight: 600; }
+.bopal-account-more a.bopal-account-more__danger { color: #b42318 !important; }
+@media (max-width: 781px) {
+	/* Above the bottom tab bar. */
+	.bopal-account-save { bottom: calc(60px + env(safe-area-inset-bottom)); }
+	.bopal-field-row { grid-template-columns: 1fr; }
+	#buddypress .bopal-account-card, .bopal-account-card { padding: 18px 16px; }
+}
+
+/* Welcome step: the account screen without the profile header or tabs, after a new member confirms their email. */
+.bopal-welcome-step .bopal-board--profile #item-header, .bopal-welcome-step .bopal-board--profile .bp-navs { display: none; }
+.bopal-account-screen--welcome { margin: 0 auto; }
+.bopal-welcome p { margin: 6px 0 0; color: var(--b-ink-2); font-size: 16px; line-height: 1.5; }
+#buddypress .bopal-welcome h2.screen-heading { font: 750 28px/1.2 var(--b-sans); color: var(--b-navy); }
+.bopal-welcome-step .llms-notification { display: none; } /* The welcome already says which course they're in. */
+.bopal-account-screen--welcome .bopal-account-save { position: static; margin: 0; padding: 4px 0 0; background: none; }
+.bopal-welcome p.bopal-welcome__course { color: var(--b-navy); font-weight: 650; }
+/* A short photo card, so the next button fits on a phone screen: the avatar, then one button. */
+.bopal-account-screen--welcome .bopal-account-photo__now p, #buddypress .bopal-account-screen--welcome .bopal-account-photo .drag-drop-info { display: none; }
+#buddypress .bopal-account-screen--welcome .bopal-account-photo .drag-drop #drag-drop-area { padding: 10px; border-style: solid; }
+#buddypress .bopal-account-screen--welcome .bopal-account-photo .drag-drop .drag-drop-inside { padding: 0; }
+.bopal-welcome__skip { display: block; margin-top: 12px; text-align: center; color: var(--b-ink-3) !important; font-size: 15px; font-weight: 600; }
+
+/* Profile → Following: followed spaces as pills above the followed posts. */
+#buddypress .bopal-board--profile h3.bopal-feed__title { margin: 8px 0 10px; font: 700 13px/1.3 var(--b-sans); }
+#buddypress .bopal-following-spaces + .bopal-feed__title { margin-top: 22px; }
+#buddypress .bopal-following-spaces .bopal-chips { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- Messages (BuddyPress's own markup) ---------- */
+#buddypress .bopal-board--profile .bopal-card { border-radius: 14px; }
+#buddypress .bopal-board--profile .bopal-profile__cover { border-radius: 0; }
+#buddypress .bopal-board--profile .bp-messages-content img.avatar { width: 36px; height: 36px; margin: 0; border: 0; border-radius: 50%; object-fit: cover; }
+#buddypress .bopal-board--profile .subnav-filters { display: flex; align-items: center; margin: 14px 0 12px; padding: 0; border: 0; background: transparent; }
+#buddypress .bopal-board--profile .subnav-filters ul { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin: 0; padding: 0; }
+#buddypress .bopal-board--profile .subnav-filters li { width: auto; margin: 0; }
+#buddypress .bopal-board--profile .bp-messages-filters li.last.filter { display: none; } /* Empty on messages. */
+#buddypress .bopal-board--profile .user-messages-bulk-actions { display: flex; align-items: center; gap: 8px; order: -1; margin: 0 0 0 16px; padding: 0; float: none; color: var(--b-ink-2); font-size: 14px; }
+#buddypress .bopal-board--profile .user-messages-bulk-actions label { margin: 0; font-size: 14px; }
+#buddypress .bopal-board--profile .bulk-actions-wrap:not(.bp-hide) { display: flex; align-items: center; gap: 6px; }
+#buddypress .bopal-board--profile .bulk-actions-wrap .select-wrap { border: 1px solid var(--b-line); border-radius: 999px; background: #fff; }
+#buddypress .bopal-board--profile .bulk-actions-wrap select { padding: 6px 28px 6px 14px; font: 600 14px var(--b-sans); }
+#buddypress .bopal-board--profile .messages-search form { display: flex; align-items: center; width: 220px; margin: 0; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; overflow: hidden; }
+#buddypress .bopal-board--profile .messages-search input[type="search"] { flex: 1; min-width: 0; height: 38px; margin: 0; padding: 0 0 0 16px; border: 0; background: transparent; font: 500 14px var(--b-sans); }
+#buddypress .bopal-board--profile .messages-search button[type="submit"] { position: static; width: 40px; height: 38px; min-height: 0; padding: 0; background: transparent; color: var(--b-ink-3); }
+#buddypress .bopal-board--profile .bp-messages-content #message-threads { margin: 0; padding: 0; border: 1px solid var(--b-line); border-radius: 14px; background: #fff; overflow: hidden; }
+#buddypress .bopal-board--profile .bp-messages-content #message-threads:empty { display: none; }
+#buddypress .bopal-board--profile #message-threads li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 16px; border: 0; background: #fff; cursor: pointer; }
+#buddypress .bopal-board--profile #message-threads li + li { border-top: 1px solid var(--b-line); }
+#buddypress .bopal-board--profile #message-threads li.selected { background: var(--b-tint); }
+#buddypress .bopal-board--profile #message-threads li > div { float: none; width: auto; margin: 0; padding: 0; }
+#buddypress .bopal-board--profile #message-threads .thread-cb { flex: none; display: flex; }
+#buddypress .bopal-board--profile #message-threads :is(.thread-from, .thread-to) { flex: 0 0 176px; min-width: 0; }
+#buddypress .bopal-board--profile #message-threads .user-link { display: flex; align-items: center; gap: 10px; color: var(--b-navy); font-size: 15px; font-weight: 600; text-decoration: none; }
+#buddypress .bopal-board--profile #message-threads .user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#buddypress .bopal-board--profile #message-threads .thread-content { flex: 1; min-width: 0; }
+#buddypress .bopal-board--profile #message-threads .thread-subject { width: auto; margin: 0; font-size: 15px; }
+#buddypress .bopal-board--profile #message-threads .thread-subject .subject { color: var(--b-navy); font-weight: 600; text-decoration: none; }
+#buddypress .bopal-board--profile #message-threads .thread-count { display: none; }
+#buddypress .bopal-board--profile #message-threads .excerpt { margin: 2px 0 0; overflow: hidden; color: var(--b-ink-3); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+#buddypress .bopal-board--profile #message-threads .thread-date { flex: none; color: var(--b-ink-3); font-size: 13px; }
+#buddypress .bopal-board--profile #message-threads .unread :is(.user-link, .thread-subject .subject) { font-weight: 800; }
+#buddypress .bopal-board--profile #message-threads .unread .thread-date::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--b-signal); }
+#buddypress .bopal-board--profile #thread-preview { margin: 16px 0 0; border: 1px solid var(--b-line); border-radius: 14px; background: #fff; overflow: hidden; }
+#buddypress .bopal-board--profile #thread-preview:empty { display: none; }
+#buddypress .bopal-board--profile .bp-messages-content h2.message-title { margin: 0; padding: 16px 20px 0; border: 0; background: transparent; color: var(--b-navy); font: 750 19px/1.3 var(--b-sans); }
+#buddypress .bopal-board--profile .preview-thread-title { font-size: 0 !important; } /* "Active conversation:" says nothing the subject doesn't. */
+#buddypress .bopal-board--profile .preview-thread-title .messages-title { padding: 0; font-size: 19px; }
+#buddypress .bopal-board--profile .preview-content { margin: 0; padding: 0; border: 0; }
+#buddypress .bopal-board--profile :is(.preview-pane-header, .single-message-thread-header) { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 10px 20px 14px; border: 0; border-bottom: 1px solid var(--b-line); }
+#buddypress .bopal-board--profile :is(.preview-pane-header, .single-message-thread-header)::after { content: none; }
+#buddypress .bopal-board--profile .thread-participants { float: none; width: auto; margin: 0; }
+#buddypress .bopal-board--profile .thread-participants dt { display: none; }
+#buddypress .bopal-board--profile .thread-participants dd, #buddypress .bopal-board--profile .participants-list { display: flex; gap: 4px; margin: 0; padding: 0; }
+#buddypress .bopal-board--profile .participants-list li { float: none; margin: 0; }
+#buddypress .bopal-board--profile .participants-list img.avatar { display: block; width: 30px; height: 30px; }
+#buddypress .bopal-board--profile .bp-messages-content .actions { position: static; float: none; display: flex; gap: 4px; margin: 0; }
+#buddypress .bopal-board--profile .bp-messages-content .actions > :is(a, button) { display: grid; place-items: center; min-height: 0; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: var(--b-ink-3); }
+#buddypress .bopal-board--profile .bp-messages-content .actions > :is(a, button).bp-hide { display: none; }
+#buddypress .bopal-board--profile .bp-messages-content .actions > :is(a, button):hover { background: var(--b-mist); color: var(--b-navy); }
+#buddypress .bopal-board--profile .bp-messages-content .actions > :is(a, button)::before { font-size: 20px; line-height: 1; }
+#buddypress .bopal-board--profile .preview-content .preview-message { margin: 0; padding: 16px 20px; background: #fff; color: var(--b-ink-2); font-size: 16px; line-height: 1.55; }
+#buddypress .bopal-board--profile .preview-content .preview-message p { padding: 0; margin: 0 0 10px; }
+/* One conversation: its messages, then the reply box. */
+#buddypress .bopal-board--profile #bp-message-thread-header { margin: 0; border: 1px solid var(--b-line); border-bottom: 0; border-radius: 14px 14px 0 0; background: #fff; }
+#buddypress .bopal-board--profile #bp-message-thread-list { margin: 0 0 16px; padding: 0; border: 1px solid var(--b-line); border-top: 0; border-radius: 0 0 14px 14px; background: #fff; list-style: none; }
+#buddypress .bopal-board--profile #bp-message-thread-list > li { margin: 0; padding: 16px 20px; border: 0; background: transparent; }
+#buddypress .bopal-board--profile #bp-message-thread-list > li + li { border-top: 1px solid var(--b-line); }
+#buddypress .bopal-board--profile .message-metadata { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; border: 0; box-shadow: none; }
+#buddypress .bopal-board--profile .message-metadata .user-link { display: flex; align-items: center; gap: 10px; float: none; color: var(--b-navy); font-size: 15px; text-decoration: none; }
+#buddypress .bopal-board--profile .message-metadata time { padding: 0; color: var(--b-ink-3); font-size: 13px; }
+#buddypress .bopal-board--profile #bp-message-thread-list .message-metadata .actions { margin-left: auto; }
+#buddypress .bopal-board--profile #bp-message-thread-list .message-content { margin: 4px 0 0 46px; padding: 0; overflow: visible; color: var(--b-ink-2); font-size: 16px; line-height: 1.55; }
+#buddypress .bopal-board--profile #bp-message-thread-list .message-content p { margin: 0 0 8px; }
+#buddypress .bopal-board--profile .send-reply .avatar-box img { display: none; }
+#buddypress .bopal-board--profile .send-reply .message-content { margin: 10px 0 0; }
+#buddypress .bopal-board--profile .send-reply .message-box { margin: 0; border: 0; box-shadow: none; }
+#buddypress .bopal-board--profile .wp-editor-container { border: 1px solid var(--b-line); border-radius: 10px; overflow: hidden; }
+#buddypress .bopal-board--profile .mce-toolbar-grp { border-bottom: 1px solid var(--b-line); background: var(--b-mist); box-shadow: none; }
+#buddypress .bopal-board--profile .mce-toolbar .mce-btn { border-color: transparent; background: transparent; box-shadow: none; }
+#buddypress .bopal-board--profile .mce-toolbar .mce-btn:hover { background: #fff; }
+#buddypress .bopal-board--profile .mce-toolbar .mce-btn button { min-height: 0; padding: 4px; border-radius: 6px; background: transparent; }
+#buddypress .bopal-board--profile :is(.mce-statusbar, .mce-tinymce) { border: 0 !important; box-shadow: none; }
+#buddypress .bopal-board--profile .mce-path { visibility: hidden; }
+@media (max-width: 781px) {
+	#buddypress .bopal-board--profile .messages-search form { width: 160px; }
+	#buddypress .bopal-board--profile #message-threads li { flex-wrap: wrap; gap: 4px 10px; }
+	#buddypress .bopal-board--profile #message-threads :is(.thread-from, .thread-to) { flex: 1 1 0; }
+	#buddypress .bopal-board--profile #message-threads .thread-date { order: 2; }
+	#buddypress .bopal-board--profile #message-threads .thread-content { flex: 0 0 100%; order: 3; padding-left: 26px; box-sizing: border-box; }
+	#buddypress .bopal-board--profile #bp-message-thread-list .message-content { margin-left: 0; margin-top: 8px; }
+}
+
+/* ---------- Members directory (templates/buddypress/members/index.php) ---------- */
+.bopal-members-find { display: flex; gap: 10px; margin: 0 0 16px; }
+.bopal-members-find__q { position: relative; flex: 1; min-width: 0; }
+.bopal-members-find__q svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--b-ink-3); }
+#buddypress .bopal-members-find input[type="search"], .bopal-members-find input[type="search"] { width: 100%; height: 44px; margin: 0; padding: 0 14px 0 38px; border: 1px solid var(--b-line); border-radius: 999px; background: #fff; color: var(--b-navy); font: 500 15px var(--b-sans); }
+#buddypress .bopal-members-find select, .bopal-members-find select { height: 44px; margin: 0; padding: 0 34px 0 14px; border: 1px solid var(--b-line); border-radius: 999px; background-color: #fff; color: var(--b-navy); font: 600 14px var(--b-sans); }
+.bopal-members__count { margin: 0 0 12px; color: var(--b-ink-3); font-size: 14px; }
+.bopal-members { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bopal-member { display: flex; align-items: center; gap: 14px; padding: 16px; background: #fff; border: 1px solid var(--b-line); border-radius: 14px; }
+.bopal-member__photo { flex: none; text-decoration: none; }
+.bopal-member__text { flex: 1; min-width: 0; }
+.bopal-member__text p { margin: 0; }
+.bopal-member__name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bopal-member__name .bopal-name { color: var(--b-navy) !important; font-size: 16px; font-weight: 750; text-decoration: none; }
+.bopal-member__headline { margin-top: 2px !important; color: var(--b-ink-2); font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bopal-member__meta { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px !important; color: var(--b-ink-3); font-size: 13px; }
+.bopal-board a.bopal-member__message { flex: none; min-height: 34px; padding: 0 14px; font-size: 13px; }
+.bopal-members__pages { margin: 20px 0 0; text-align: center; }
+.bopal-members__pages .page-numbers { display: inline-flex; min-width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 999px; color: var(--b-navy); font-weight: 700; text-decoration: none; }
+.bopal-members__pages .page-numbers.current { background: var(--b-navy); color: #fff; }
+@media (max-width: 781px) {
+	/* Phones reach Members from the space switcher; the pill row stays for spaces. */
+	.bopal-board__nav .bopal-spaces__members { display: none; }
+	.bopal-board--members .bopal-board__head { display: none; } /* The top bar says Members. */
+	.bopal-members { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--b-line); border-radius: 14px; overflow: hidden; }
+	.bopal-member { padding: 12px 14px; border: 0; border-radius: 0; }
+	.bopal-member + .bopal-member { border-top: 1px solid var(--b-line); }
+}
+
+/* Editing a post or reply (bopal-edit.php): the composer's sheet as a card on the page. */
+.bopal-sheet--page { border: 1px solid var(--b-line); border-radius: 14px; overflow: hidden; }
+.bopal-board .bopal-sheet--page a.bopal-sheet__cancel { color: var(--b-ink-2) !important; text-decoration: none; }
+.bopal-sheet__settings { border-top: 1px solid var(--b-line); padding: 6px 0 0; }
+.bopal-sheet__setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; color: var(--b-ink-2); font-size: 14px; font-weight: 600; }
+.bopal-board .bopal-sheet__setting select { max-width: 65%; min-height: 36px; margin: 0; padding: 0 30px 0 12px; border: 1px solid var(--b-line); border-radius: 999px; background-color: var(--b-mist); color: var(--b-navy); font: 600 14px var(--b-sans); text-overflow: ellipsis; }
+
+/* Pasted video links (bbPress embeds): the full width of the post, 16:9. */
+.bopal-board :is(.bopal-thread__content, .bopal-reply__content, .bopal-post__excerpt) iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 10px 0; border: 0; border-radius: 10px; }
+
+/* A member finished the course (inc/lifterlms.php). */
+.bopal-chip--done { border-color: var(--bopal-warm-line); background: var(--bopal-warm); color: var(--bopal-warm-ink) !important; }
+.bopal-chip--done::before { content: "🎓"; margin-right: 5px; }
+.bopal-discuss--done { background: var(--bopal-warm); }
+
+/* ---------- Library (bopal-library.php, bopal-library-item.php) ---------- */
+.bopal-library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bopal-libitem { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; overflow: hidden; }
+.bopal-libitem__image { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(120deg, var(--b-navy) 45%, var(--b-royal)); }
+.bopal-libitem__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bopal-libitem.is-locked .bopal-libitem__image img { opacity: .45; }
+.bopal-libitem__lock { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.bopal-libitem__lock svg { box-sizing: content-box; padding: 11px; border-radius: 50%; background: var(--b-navy); }
+.bopal-libitem__text { padding: 14px 16px 16px; }
+.bopal-libitem__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; color: var(--b-ink-3); font-size: 13px; }
+.bopal-libitem__meta > span:first-child { color: var(--b-royal); font-weight: 700; }
+.bopal-board .bopal-libitem__title { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.bopal-board .bopal-libitem__title a { color: var(--b-navy); text-decoration: none; }
+.bopal-libitem__title a::after { content: ""; position: absolute; inset: 0; } /* The whole card opens the item. */
+.bopal-libitem:hover .bopal-libitem__title a { text-decoration: underline; }
+.bopal-libitem__intro { margin: 6px 0 0; color: var(--b-ink-2); font-size: 15px; line-height: 1.45; }
+.bopal-library-upgrade { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin: 16px 0 0; }
+.bopal-library-upgrade p { flex: 1 1 260px; margin: 0; color: var(--b-ink-2); }
+.bopal-library-upgrade strong { display: block; color: var(--b-navy); }
+.bopal-library-new { margin: 20px 0 0; }
+.bopal-library-new__head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 10px; }
+.bopal-library-new__head .bopal-feed__title { margin: 0; }
+.bopal-library-new__head a { font-size: 14px; font-weight: 700; }
+.bopal-library-new .bopal-libitem { flex-direction: row; align-items: center; }
+.bopal-library-new .bopal-libitem__image { flex: none; align-self: stretch; width: 168px; }
+.bopal-library-new .bopal-libitem__text { min-width: 0; }
+@media (max-width: 781px) {
+	.bopal-board--library .bopal-board__head { display: none; } /* The top bar says Library. */
+	.bopal-library { grid-template-columns: 1fr; gap: 12px; }
+	.bopal-library-new .bopal-libitem__image { width: 104px; }
+	.bopal-library-new .bopal-libitem__intro { display: none; }
+	.bopal-library-new .bopal-libitem__title { font-size: 16px; }
+}

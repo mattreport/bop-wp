@@ -1,0 +1,12 @@
+/* Members-only posts and pages (inc/library.php): the card in place of a locked one, and the way back to the Library. */
+.bopal-locked { margin: 8px 0 40px; padding: 32px 24px; border: 1px solid var(--bopal-line); border-radius: 14px; background: var(--bopal-mist); text-align: center; }
+.bopal-locked p { max-width: 46ch; margin: 0 auto 20px; }
+.bopal-locked p:last-child { margin-bottom: 0; }
+.bopal-locked .bopal-locked__title { margin-bottom: 6px; color: var(--bopal-navy); font-size: 22px; font-weight: 750; line-height: 1.3; }
+.bopal-locked__icon { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-bottom: 14px; border-radius: 50%; background: var(--bopal-warm); color: var(--bopal-warm-ink); }
+.bopal-locked a.bopal-locked__button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--bopal-signal); color: var(--bopal-on-signal); font: 700 16px/1 var(--bopal-sans); text-decoration: none; }
+.bopal-locked a.bopal-locked__button:hover { filter: brightness(.95); }
+.bopal-locked__login { font-size: 15px; }
+.bopal-library-back { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 20px; font-size: 15px; }
+.bopal-library-back a { font-weight: 700; text-decoration: none; }
+.bopal-library-back span { color: var(--bopal-ink-3); }

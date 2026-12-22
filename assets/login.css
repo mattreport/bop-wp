@@ -1,0 +1,21 @@
+/* WordPress's log-in page in the community's colors (inc/accounts.php). */
+body.login { background: var(--bopal-mist); color: var(--bopal-ink-2); font-family: var(--bopal-sans); }
+.login #login { width: min(400px, calc(100% - 32px)); padding-top: clamp(32px, 9vh, 88px); }
+.login h1 a { width: auto; height: auto; margin: 0 auto 20px; padding: 0; background-image: none; background-position: center top; background-repeat: no-repeat; background-size: 72px 72px; color: var(--bopal-navy); font: 750 26px/1.2 var(--bopal-sans); letter-spacing: -.02em; text-indent: 0; }
+.login h1 a:hover, .login h1 a:focus { color: var(--bopal-navy); }
+.login form { margin-top: 0; padding: 28px; border: 1px solid var(--bopal-line); border-radius: 18px; box-shadow: none; }
+.login label { color: var(--bopal-navy); font-size: 14px; font-weight: 700; }
+.login .forgetmenot label { color: var(--bopal-ink-2); font-weight: 500; }
+.login form .input, .login input[type="text"], .login input[type="password"] { min-height: 46px; margin-top: 4px; padding: 6px 12px; border: 1px solid var(--bopal-line); border-radius: 10px; background: #fff; color: var(--bopal-navy); font: 400 16px/1.5 var(--bopal-sans); }
+.login form .input:focus, .login input[type="checkbox"]:focus { border-color: var(--bopal-royal); box-shadow: 0 0 0 1px var(--bopal-royal); }
+.login .button.wp-hide-pw { min-height: 46px; margin-top: 4px; color: var(--bopal-ink-3); }
+.login .button-primary, .login.wp-core-ui .button-primary { float: none; width: 100%; min-height: 46px; margin-top: 18px; border: 0; border-radius: 999px; background: var(--bopal-signal); color: var(--bopal-on-signal); box-shadow: none; font: 700 16px/1 var(--bopal-sans); text-shadow: none; }
+.login.wp-core-ui .button-primary:hover, .login.wp-core-ui .button-primary:focus { background: var(--bopal-signal); color: var(--bopal-on-signal); filter: brightness(.95); }
+.login.wp-core-ui .button-primary:focus-visible { outline: 3px solid var(--bopal-royal); outline-offset: 2px; }
+.login #nav, .login #backtoblog { padding: 0; text-align: center; font-size: 14px; }
+.login #nav a, .login #backtoblog a { color: var(--bopal-ink-3); }
+.login #nav a:hover, .login #backtoblog a:hover { color: var(--bopal-royal); }
+.login .message, .login .notice, .login #login_error { border: 0; border-radius: 10px; background: var(--bopal-tint); color: var(--bopal-ink-2); box-shadow: none; }
+.login #login_error { background: var(--bopal-warm); color: var(--bopal-warm-ink); }
+.bopal-login-join { margin: 20px 0 0; text-align: center; font-size: 15px; }
+.bopal-login-join a { color: var(--bopal-royal); font-weight: 700; }

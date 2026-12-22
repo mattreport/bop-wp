@@ -1,0 +1,26 @@
+/*
+ * Buddy Ol’ Pal's colors and fonts. Colors changed under Community → Settings are printed after this file (bopal_color_css()).
+ * DM Sans and Newsreader are bundled (SIL Open Font License, assets/fonts), so no page asks another site for a font.
+ */
+@font-face { font-family: "DM Sans"; font-weight: 400 800; font-style: normal; font-display: swap; src: url(fonts/dmsans-var.woff2) format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/dmsans-italic.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400 700; font-style: normal; font-display: swap; src: url(fonts/newsreader-var.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/newsreader-italic.woff2) format("woff2"); }
+
+:root {
+	--bopal-navy: #0a1a2f;
+	--bopal-navy-3: #1e3452;
+	--bopal-royal: #0047ed;
+	--bopal-signal: #ff6a3d;
+	--bopal-on-signal: #0a1a2f;
+	--bopal-tint: #eef3ff;
+	--bopal-warm: #ffe7de;
+	--bopal-warm-line: #ffc9b6;
+	--bopal-warm-ink: #a3361a;
+	--bopal-ink-2: #3c4a5d;
+	--bopal-ink-3: #56657a;
+	--bopal-line: #dde3ea;
+	--bopal-mist: #f6f8fa;
+	--bopal-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--bopal-serif: "Newsreader", Georgia, serif;
+}
