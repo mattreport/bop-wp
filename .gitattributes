@@ -1,4 +1,2 @@
-# GitHub leaves the website out of the zip people install as the plugin.
-/website export-ignore
 /.gitattributes export-ignore
 /.gitignore export-ignore

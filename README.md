@@ -6,7 +6,7 @@
 
 > **Early alpha.** Only use it on experimental projects, not on a live site or with real members.
 
-[![The community home: spaces on the left, the feed in the middle, newest members on the right](website/video/poster.jpg)](https://buddyolpal.com/)
+[![The community home: spaces on the left, the feed in the middle, newest members on the right](https://buddyolpal.com/video/poster.jpg)](https://buddyolpal.com/)
 
 ## What members get
 
