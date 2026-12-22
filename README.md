@@ -21,7 +21,7 @@ Visitors see a front door and a Join form. The conversations stay out of search 
 
 You need WordPress 6.7 or newer and PHP 8.1 or newer.
 
-1. On this page, choose **Code → Download ZIP**.
+1. Download [buddy-ol-pal.zip](https://github.com/mattreport/bop-wp/releases/latest/download/buddy-ol-pal.zip) from the latest release.
 2. In WordPress, go to **Plugins → Add Plugin → Upload Plugin**, choose the zip file and activate it.
 3. The setup guide opens. It installs bbPress and BuddyPress if they're missing, then asks for a name and colors, your first spaces, and who can join.
 
