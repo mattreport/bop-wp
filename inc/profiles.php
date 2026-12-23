@@ -396,15 +396,20 @@ add_filter(
 	4
 );
 
-// Opening the post marks its mention notifications read (BuddyPress would on its own activity page, which the link skips).
+// Opening the post marks its notifications read, however the member got there. bbPress does that for replies only from the
+// notification's own link, and BuddyPress for mentions only on its activity page.
 add_action(
 	'template_redirect',
 	function () {
-		if ( ! is_user_logged_in() || ! bp_is_active( 'notifications' ) || ! bp_is_active( 'activity' ) || ! bbp_is_single_topic() ) {
+		if ( ! is_user_logged_in() || ! bp_is_active( 'notifications' ) || ! bbp_is_single_topic() ) {
+			return;
+		}
+		$user = get_current_user_id();
+		bp_notifications_mark_notifications_by_type( $user, bbp_get_component_name(), 'bbp_new_reply_' . bbp_get_topic_id() );
+		if ( ! bp_is_active( 'activity' ) ) {
 			return;
 		}
 		$topic = bbp_get_topic_permalink( bbp_get_topic_id() );
-		$user  = get_current_user_id();
 		foreach ( BP_Notifications_Notification::get( array( 'user_id' => $user, 'component_name' => 'activity', 'component_action' => 'new_at_mention', 'is_new' => 1 ) ) as $n ) {
 			$activity = new BP_Activity_Activity( $n->item_id );
 			if ( $activity->primary_link && str_starts_with( $activity->primary_link, $topic ) ) {

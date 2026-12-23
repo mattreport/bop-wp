@@ -126,12 +126,12 @@ await p.goto( s.url + `/members/${ priya.user_login }/notifications/` );
 await p.waitForTimeout( 1500 );
 await p.shot( 'notifications', true );
 check( 'no broken pictures in it', await p.evaluate( () => [ ...document.images ].filter( ( i ) => i.complete && ! i.naturalWidth && i.getClientRects().length ).length ) === 0 );
-const note = p.locator( '.bopal-inbox__item a' ).first();
+const note = p.locator( '.bopal-inbox__item a', { hasText: 'mentioned you' } ); // Not the reply's: bbPress clears that one by itself.
 check( 'it says who and what', /Dana/.test( await note.innerText().catch( () => '' ) ), await p.locator( '.bopal-board__main' ).innerText() );
 await Promise.all( [ p.waitForNavigation(), note.click() ] );
 check( 'it opens the post', p.url().startsWith( postUrl ), p.url() );
 await p.goto( s.url + '/community/' );
-check( 'and counts as read', await p.locator( '.bopal-appbar__icon .bopal-appbar__badge' ).count() === 0, await p.locator( '.bopal-appbar' ).innerText() );
+check( 'and that clears the mention and the reply', await p.locator( '.bopal-appbar__icon .bopal-appbar__badge' ).count() === 0, await p.locator( '.bopal-appbar' ).innerText() );
 await p.goto( postUrl );
 await p.click( '.bopal-reply .bbp-reply-to-link' );
 check( 'replying to a reply quotes it', ( await p.locator( '[data-bopal-quote]' ).innerText() ).includes( 'Dana Whitfield' ) );

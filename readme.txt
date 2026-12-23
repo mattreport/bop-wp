@@ -66,6 +66,7 @@ A plugin by Matt Medeiros. Check out [the WP Minute](https://thewpminute.com/) t
 * Fixes the account menu block, which was missing from the editor before WordPress 7.0.
 * Counting new posts stays quick in large communities. Posts older than 30 days no longer count as new.
 * Adds likes, levels and spaces to WordPress's personal data export and erase tools, and suggested privacy policy text.
+* Opening a post now clears all its notifications. A reply's stayed unread unless you clicked that one.
 * Removes a member's likes when their account is deleted.
 * Adds a setting to delete everything the plugin stored when you delete the plugin.
 * Supports right-to-left languages and reduced motion.
