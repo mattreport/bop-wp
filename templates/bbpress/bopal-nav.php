@@ -45,7 +45,7 @@ $bopal_space_link = function ( $forum ) use ( $bopal_current, $bopal_unread ) {
 			$bopal_space_link( $bopal_forum );
 		}
 		?>
-		<li><a class="bopal-space bopal-space--all" href="<?php echo esc_url( bopal_board_spaces_url() ); ?>"<?php echo bopal_board_is_spaces_page() ? ' aria-current="page"' : ''; ?>><span class="bopal-space__name"><?php esc_html_e( 'All spaces', 'buddy-ol-pal' ); ?></span><span aria-hidden="true">→</span></a></li>
+		<li><a class="bopal-space bopal-space--all" href="<?php echo esc_url( bopal_board_spaces_url() ); ?>"<?php echo bopal_board_is_spaces_page() ? ' aria-current="page"' : ''; ?>><span class="bopal-space__name"><?php esc_html_e( 'All spaces', 'buddy-ol-pal' ); ?></span><span class="bopal-arrow" aria-hidden="true">→</span></a></li>
 	</ul>
 	<?php if ( $bopal_spaces['spaces'] ) : ?>
 		<p class="bopal-spaces__label"><?php esc_html_e( 'Spaces', 'buddy-ol-pal' ); ?></p>

@@ -193,7 +193,7 @@ function bopal_board_feed() {
 }
 
 /**
- * bbp_has_topics() arguments for the picked feed.
+ * Arguments for bbp_has_topics() that show the picked feed.
  *
  * @param array $args Arguments so far.
  */
@@ -202,10 +202,10 @@ function bopal_board_feed_args( $args = array() ) {
 		$args['meta_query'] = array( array( 'key' => '_bbp_reply_count', 'value' => 0, 'type' => 'NUMERIC' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery -- one key.
 	} elseif ( 'following' === bopal_board_feed() ) {
 		// Posts the member follows, started or replied to, as Circle counts them.
-		$user    = get_current_user_id();
-		$replies = get_posts( array( 'post_type' => bbp_get_reply_post_type(), 'author' => $user, 'posts_per_page' => 200, 'fields' => 'id=>parent' ) );
-		$started = get_posts( array( 'post_type' => bbp_get_topic_post_type(), 'author' => $user, 'posts_per_page' => 200, 'fields' => 'ids' ) );
-		$ids     = array_unique( array_merge( bbp_get_user_subscribed_topic_ids( $user ), $started, array_values( $replies ) ) );
+		$user             = get_current_user_id();
+		$replies          = get_posts( array( 'post_type' => bbp_get_reply_post_type(), 'author' => $user, 'posts_per_page' => 200, 'fields' => 'id=>parent' ) ); // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- IDs only.
+		$started          = get_posts( array( 'post_type' => bbp_get_topic_post_type(), 'author' => $user, 'posts_per_page' => 200, 'fields' => 'ids' ) ); // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- IDs only.
+		$ids              = array_unique( array_merge( bbp_get_user_subscribed_topic_ids( $user ), $started, array_values( $replies ) ) );
 		$args['post__in'] = $ids ? array_map( 'intval', $ids ) : array( 0 );
 	}
 	return $args;
@@ -220,7 +220,7 @@ function bopal_board_feed_args( $args = array() ) {
  * @return int[]
  */
 function bopal_board_likes( $post_id ) {
-	return array_map( 'intval', get_post_meta( $post_id, '_bopal_like' ) );
+	return array_map( 'intval', get_post_meta( $post_id, '_bopal_like', false ) );
 }
 
 /**
@@ -453,7 +453,8 @@ function bopal_board_unread_spaces() {
 		$since = current_time( 'mysql' );
 		update_user_meta( $user, '_bopal_seen_since', $since );
 	}
-	$oldest = $seen ? min( array_merge( $seen, array( $since ) ) ) : $since;
+	// Only the last 30 days, or a member with an old account would have every post since then counted on each page.
+	$since  = max( $since, wp_date( 'Y-m-d H:i:s', time() - 30 * DAY_IN_SECONDS ) );
 	$rows   = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a per-member count, not cacheable.
 		$wpdb->prepare(
 			"SELECT m.meta_value AS forum, p.post_date AS date FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_bbp_forum_id'
@@ -461,13 +462,13 @@ function bopal_board_unread_spaces() {
 			bbp_get_topic_post_type(),
 			bbp_get_reply_post_type(),
 			$user,
-			$oldest
+			$since
 		)
 	);
 	$counts = array();
 	foreach ( $rows as $row ) {
 		$forum = (int) $row->forum;
-		if ( $row->date > ( $seen[ $forum ] ?? $since ) ) {
+		if ( $row->date > max( $since, $seen[ $forum ] ?? '' ) ) {
 			$counts[ $forum ] = ( $counts[ $forum ] ?? 0 ) + 1;
 		}
 	}

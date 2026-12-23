@@ -197,7 +197,7 @@
 		}
 		open( reply );
 		if ( ! phone.matches ) {
-			reply.scrollIntoView( { block: 'center', behavior: 'smooth' } );
+			reply.scrollIntoView( { block: 'center', behavior: window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ? 'auto' : 'smooth' } );
 		}
 	} );
 

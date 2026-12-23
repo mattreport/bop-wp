@@ -10,3 +10,7 @@
 .bopal-library-back { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 20px; font-size: 15px; }
 .bopal-library-back a { font-weight: 700; text-decoration: none; }
 .bopal-library-back span { color: var(--bopal-ink-3); }
+
+/* Arrows point the way people read. */
+.bopal-arrow { display: inline-block; }
+[dir="rtl"] .bopal-arrow { transform: scaleX(-1); }

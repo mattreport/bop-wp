@@ -74,6 +74,7 @@ add_action(
 add_filter( 'show_admin_bar', fn( $show ) => is_user_logged_in() && ! bopal_is_staff() ? false : $show );
 
 /* ---------- Usernames are never email addresses ---------- */
+
 /*
  * WordPress puts a username in public addresses (/author/…) and BuddyPress shows it as the member's @handle, so an email
  * as username gives the email away. New accounts get a username made from the name they show; members log in with their
@@ -96,7 +97,7 @@ function bopal_username_from_name( $name ) {
 		$base .= $dash . wp_rand( 100, 999 );
 	}
 	$username = $base;
-	$taken = function ( $username ) use ( $illegal ) {
+	$taken    = function ( $username ) use ( $illegal ) {
 		$taken = username_exists( $username ) || get_user_by( 'slug', $username ) || in_array( $username, $illegal, true );
 		/**
 		 * Filters whether a username is taken, for signups that aren't accounts yet.
@@ -106,8 +107,9 @@ function bopal_username_from_name( $name ) {
 		 */
 		return apply_filters( 'bopal_username_taken', $taken, $username );
 	};
-	for ( $n = 2; $taken( $username ); $n++ ) {
-		$username = $base . $dash . $n;
+	$n        = 2;
+	while ( $taken( $username ) ) {
+		$username = $base . $dash . ( $n++ );
 	}
 	return $username;
 }
@@ -242,7 +244,7 @@ add_action(
 			return;
 		}
 		$wp_query->set_404();
-		$wp_query->is_feed = false;
+		$wp_query->is_feed           = false;
 		$wp_query->queried_object    = null; // Keeps the member's name out of the page's title and body class.
 		$wp_query->queried_object_id = 0;
 		$wp_query->set( 'author', '' );
@@ -352,7 +354,6 @@ function bopal_account_markup( $wrapper ) {
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_register_style( 'bopal-account', BOPAL_URL . 'assets/account.css', array( 'bopal-tokens' ), bopal_asset_version( 'account.css' ) );
 		if ( bopal_has_bars() ) {
 			wp_enqueue_style( 'bopal-account' );
 		}
@@ -364,18 +365,21 @@ add_action(
 add_action(
 	'init',
 	function () {
+		wp_register_style( 'bopal-account', BOPAL_URL . 'assets/account.css', array( 'bopal-tokens' ), bopal_asset_version( 'account.css' ) );
+		wp_register_script( 'bopal-account-menu-editor', BOPAL_URL . 'assets/account-menu-editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render' ), bopal_asset_version( 'account-menu-editor.js' ), true );
 		register_block_type(
 			'bopal/account-menu',
 			array(
-				'api_version'     => 3,
-				'title'           => __( 'Community account menu', 'buddy-ol-pal' ),
-				'description'     => __( 'A member’s photo with a menu: community, profile, messages and Log out. Visitors see “Log in”.', 'buddy-ol-pal' ),
-				'category'        => 'widgets',
-				'icon'            => 'admin-users',
-				'keywords'        => array( 'account', 'avatar', 'login', 'member', 'community' ),
-				'supports'        => array( 'autoRegister' => true, 'html' => false ),
-				'style_handles'   => array( 'bopal-account' ),
-				'render_callback' => fn() => bopal_account_markup( get_block_wrapper_attributes( array( 'class' => 'bopal-account' ) ) ),
+				'api_version'           => 3,
+				'title'                 => __( 'Community account menu', 'buddy-ol-pal' ),
+				'description'           => __( 'A member’s photo with a menu: community, profile, messages and Log out. Visitors see “Log in”.', 'buddy-ol-pal' ),
+				'category'              => 'widgets',
+				'icon'                  => 'admin-users',
+				'keywords'              => array( 'account', 'avatar', 'login', 'member', 'community' ),
+				'supports'              => array( 'html' => false ),
+				'editor_script_handles' => array( 'bopal-account-menu-editor' ),
+				'style_handles'         => array( 'bopal-account' ),
+				'render_callback'       => fn() => bopal_account_markup( get_block_wrapper_attributes( array( 'class' => 'bopal-account' ) ) ),
 			)
 		);
 	}

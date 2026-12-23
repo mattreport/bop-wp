@@ -344,7 +344,7 @@ add_action(
 			bbp_get_user_favorites_slug()     => bbp_is_favorites(),
 			bbp_get_user_subscriptions_slug() => bbp_is_subscriptions(),
 		);
-		$tab = array_search( true, $tab, true );
+		$tab  = array_search( true, $tab, true );
 		if ( bbp_is_single_user_edit() ) {
 			$url = bopal_account_url( $user );
 		} else {
@@ -370,11 +370,11 @@ add_action(
 /* ---------- Avatars ---------- */
 
 // Callers that ask for a blank fallback (the initials avatars) get one; BuddyPress would show its silhouette.
-add_filter( 'bp_core_avatar_gravatar_default', fn( $default, $params ) => 'blank' === ( $params['default'] ?? '' ) ? 'blank' : $default, 10, 2 );
+add_filter( 'bp_core_avatar_gravatar_default', fn( $fallback, $params ) => 'blank' === ( $params['default'] ?? '' ) ? 'blank' : $fallback, 10, 2 );
 
 // Messages and @ suggestions load photos by AJAX as bare addresses. No photo means "not found", and the script draws the
 // initials (assets/community.js).
-add_filter( 'bp_core_avatar_gravatar_default', fn( $default, $params ) => 'blank' !== $default && empty( $params['html'] ) && wp_doing_ajax() && is_user_logged_in() ? '404' : $default, 11, 2 );
+add_filter( 'bp_core_avatar_gravatar_default', fn( $fallback, $params ) => 'blank' !== $fallback && empty( $params['html'] ) && wp_doing_ajax() && is_user_logged_in() ? '404' : $fallback, 11, 2 );
 
 /* ---------- @mentions ---------- */
 

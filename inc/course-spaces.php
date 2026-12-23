@@ -93,7 +93,7 @@ add_action(
 			}
 		}
 		if ( $id && bopal_in_closed_space( $id, get_current_user_id() ) ) {
-			$forum  = $types[0] === get_post_type( $id ) ? $id : (int) get_post_meta( $id, '_bbp_forum_id', true );
+			$forum  = get_post_type( $id ) === $types[0] ? $id : (int) get_post_meta( $id, '_bbp_forum_id', true );
 			$course = bopal_space_course( $forum );
 			wp_safe_redirect( $course && 'publish' === get_post_status( $course ) ? get_permalink( $course ) : bopal_board_url() );
 			exit;

@@ -30,6 +30,7 @@ function bopal_defaults() {
 		'paid_price'       => '',              // Text, such as "$79 a year".
 		'paid_period'      => 'year',          // How long one Gravity Forms payment lasts: month or year.
 		'paid_memberships' => array(),         // LifterLMS memberships that count as the paid level.
+		'erase'            => 0,               // Deleting the plugin also deletes what uninstall.php otherwise keeps.
 	);
 }
 
@@ -63,7 +64,7 @@ function bopal_clean_settings( $input ) {
 			$settings[ $key ] = in_array( $value, $choices[ $key ], true ) ? $value : $settings[ $key ];
 		} elseif ( in_array( $key, array( 'logo', 'form_id' ), true ) ) {
 			$settings[ $key ] = absint( $value );
-		} elseif ( in_array( $key, array( 'home', 'paid' ), true ) ) {
+		} elseif ( in_array( $key, array( 'home', 'paid', 'erase' ), true ) ) {
 			$settings[ $key ] = empty( $value ) ? 0 : 1;
 		} elseif ( 'paid_memberships' === $key ) {
 			$settings[ $key ] = array_values( array_filter( array_map( 'absint', (array) $value ) ) );
@@ -101,7 +102,7 @@ function bopal_save_settings( $settings ) {
 }
 
 // The settings screen saves through WordPress's options.php.
-add_action( 'update_option_bopal_settings', fn( $old, $new ) => ( $old['join'] ?? '' ) !== $new['join'] && update_option( 'users_can_register', 'open' === $new['join'] ? 1 : 0 ), 10, 2 );
+add_action( 'update_option_bopal_settings', fn( $before, $after ) => ( $before['join'] ?? '' ) !== $after['join'] && update_option( 'users_can_register', 'open' === $after['join'] ? 1 : 0 ), 10, 2 );
 
 /**
  * The community's name.

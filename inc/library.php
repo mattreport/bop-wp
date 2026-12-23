@@ -182,7 +182,7 @@ add_filter( 'gettext_default', fn( $translation, $text ) => 'This content is pas
  */
 function bopal_library_in_latest_posts( $change = 0 ) {
 	static $depth = 0;
-	$depth += $change;
+	$depth       += $change;
 	return $depth;
 }
 
@@ -242,7 +242,7 @@ add_action(
 	'enqueue_block_editor_assets',
 	function () {
 		$screen = get_current_screen();
-		if ( ! $screen || ! in_array( $screen->post_type, array( 'post', 'page' ), true )) {
+		if ( ! $screen || ! in_array( $screen->post_type, array( 'post', 'page' ), true ) ) {
 			return;
 		}
 		wp_enqueue_script( 'bopal-library-editor', BOPAL_URL . 'assets/library-editor.js', array( 'wp-plugins', 'wp-editor', 'wp-components', 'wp-element', 'wp-data', 'wp-i18n' ), bopal_asset_version( 'library-editor.js' ), true );
@@ -319,7 +319,7 @@ add_filter(
 			$content = ( '' !== $intro ? '<p>' . esc_html( $intro ) . '</p>' : '' ) . bopal_library_card( $id );
 		}
 		return $page && is_user_logged_in()
-			? sprintf( '<p class="bopal-library-back"><a href="%1$s">← %2$s</a> <span>%3$s</span></p>', esc_url( bopal_library_url() ), esc_html__( 'Library', 'buddy-ol-pal' ), esc_html( bopal_library_levels()[ bopal_library_access( $id ) ] ) ) . $content
+			? sprintf( '<p class="bopal-library-back"><a href="%1$s"><span class="bopal-arrow" aria-hidden="true">←</span> %2$s</a> <span>%3$s</span></p>', esc_url( bopal_library_url() ), esc_html__( 'Library', 'buddy-ol-pal' ), esc_html( bopal_library_levels()[ bopal_library_access( $id ) ] ) ) . $content
 			: $content;
 	},
 	PHP_INT_MAX

@@ -25,12 +25,12 @@
 .bopal-plugin__check .dashicons-upload { color: #646970; }
 .bopal-plugin__text { display: grid; gap: 3px; color: #50575e; }
 .bopal-plugin__text strong { color: #1d2327; font-size: 14px; }
-.bopal-plugin__text em { margin-left: 6px; color: #646970; font-size: 12px; font-style: normal; }
+.bopal-plugin__text em { margin-inline-start: 6px; color: #646970; font-size: 12px; font-style: normal; }
 .bopal-plugin__links { display: flex; gap: 14px; }
 .bopal-plugin__state { padding: 2px 10px; border-radius: 999px; background: #f0f0f1; color: #50575e; font-size: 12px; font-weight: 600; }
 .bopal-plugin.is-active .bopal-plugin__state { background: #edfaef; color: #00611c; }
 .bopal-plugin.is-busy .bopal-plugin__state { background: #f0f6fc; color: #135e96; }
-.bopal-plugin.is-busy .bopal-plugin__state::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: bopal-spin .8s linear infinite; vertical-align: -1px; }
+.bopal-plugin.is-busy .bopal-plugin__state::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-inline-end: 6px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: bopal-spin .8s linear infinite; vertical-align: -1px; }
 .bopal-plugin.is-failed .bopal-plugin__state { grid-column: 2 / -1; border-radius: 6px; background: #fcf0f1; color: #8a2424; }
 @keyframes bopal-spin { to { transform: rotate(360deg); } }
 
@@ -74,3 +74,8 @@
 	.bopal-setup__steps li { font-size: 12px; }
 }
 .bopal-admin [hidden] { display: none !important; }
+
+/* For people who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+	:is([class^="bopal-"], [class*=" bopal-"]), :is([class^="bopal-"], [class*=" bopal-"])::before, :is([class^="bopal-"], [class*=" bopal-"])::after, .bopal-switch input::after { animation: none !important; transition: none !important; }
+}

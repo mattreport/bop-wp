@@ -21,28 +21,28 @@ const BOPAL_REQUIRED = array(
  */
 function bopal_plugins() {
 	return array(
-		'bbpress'          => array(
+		'bbpress'                      => array(
 			'name'     => 'bbPress',
 			'file'     => 'bbpress.php',
 			'required' => true,
 			'min'      => BOPAL_REQUIRED['bbpress'],
 			'about'    => __( 'Spaces, posts and replies.', 'buddy-ol-pal' ),
 		),
-		'buddypress'       => array(
+		'buddypress'                   => array(
 			'name'     => 'BuddyPress',
 			'file'     => 'bp-loader.php',
 			'required' => true,
 			'min'      => BOPAL_REQUIRED['buddypress'],
 			'about'    => __( 'Member profiles, @mentions, notifications and private messages.', 'buddy-ol-pal' ),
 		),
-		'lifterlms'        => array(
+		'lifterlms'                    => array(
 			'name'     => 'LifterLMS',
 			'file'     => 'lifterlms.php',
 			'required' => false,
 			'min'      => '7.0',
 			'about'    => __( 'Courses. Each course gets its own discussion space, and memberships can unlock the Library.', 'buddy-ol-pal' ),
 		),
-		'gravityforms'     => array(
+		'gravityforms'                 => array(
 			'name'     => 'Gravity Forms',
 			'file'     => 'gravityforms.php',
 			'required' => false,

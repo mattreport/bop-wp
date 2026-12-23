@@ -36,7 +36,7 @@ $bopal_count     = bbp_get_forum_topic_count( $bopal_forum_id, true, true );
 						<?php /* translators: %d: number of posts */ ?>
 						<span><?php echo esc_html( sprintf( _n( '%d post', '%d posts', $bopal_count, 'buddy-ol-pal' ), $bopal_count ) ); ?></span>
 						<?php if ( $bopal_course ) : ?>
-							<a href="<?php echo esc_url( get_permalink( $bopal_course ) ); ?>"><?php esc_html_e( 'Go to the course', 'buddy-ol-pal' ); ?> &rarr;</a>
+							<a href="<?php echo esc_url( get_permalink( $bopal_course ) ); ?>"><?php esc_html_e( 'Go to the course', 'buddy-ol-pal' ); ?> <span class="bopal-arrow" aria-hidden="true">&rarr;</span></a>
 						<?php endif; ?>
 						<?php bbp_forum_subscription_link(); ?>
 					</p>

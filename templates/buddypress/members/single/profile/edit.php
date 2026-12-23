@@ -9,9 +9,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$bopal_id    = bp_displayed_user_id();
-$bopal_user  = get_userdata( $bopal_id );
-$bopal_value = function ( $name ) use ( $bopal_id ) {
+$bopal_id     = bp_displayed_user_id();
+$bopal_user   = get_userdata( $bopal_id );
+$bopal_value  = function ( $name ) use ( $bopal_id ) {
 	$field = xprofile_get_field_id_from_name( $name );
 	return $field ? html_entity_decode( stripslashes( (string) BP_XProfile_ProfileData::get_value_byid( $field, $bopal_id ) ), ENT_QUOTES ) : '';
 };

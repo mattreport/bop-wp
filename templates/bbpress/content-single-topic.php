@@ -16,7 +16,7 @@ $bopal_replies  = bbp_get_topic_reply_count( $bopal_topic_id, true );
 	<?php bbp_get_template_part( 'bopal', 'nav' ); ?>
 
 	<div class="bopal-board__main">
-		<a class="bopal-back" href="<?php echo esc_url( bbp_get_forum_permalink( $bopal_forum_id ) ); ?>">&larr; <?php echo esc_html( bbp_get_forum_title( $bopal_forum_id ) ); ?></a>
+		<a class="bopal-back" href="<?php echo esc_url( bbp_get_forum_permalink( $bopal_forum_id ) ); ?>"><span class="bopal-arrow" aria-hidden="true">&larr;</span> <?php echo esc_html( bbp_get_forum_title( $bopal_forum_id ) ); ?></a>
 
 		<?php if ( post_password_required( $bopal_topic_id ) ) : ?>
 			<?php bbp_get_template_part( 'form', 'protected' ); ?>

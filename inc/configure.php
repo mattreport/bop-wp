@@ -75,8 +75,8 @@ function bopal_configure_bbpress() {
 		'_bbp_use_autoembed'          => 1, // Pasted YouTube, Loom and similar links show inline.
 		'_bbp_allow_topic_tags'       => 0, // Spaces sort the posts.
 		'_bbp_enable_group_forums'    => 0, // Spaces are the only forums.
-		'_bbp_allow_global_access'    => 1, // Everyone with an account can post,
-		'_bbp_default_role'           => 'bbp_participant', // as a Participant.
+		'_bbp_allow_global_access'    => 1, // Everyone with an account can post.
+		'_bbp_default_role'           => 'bbp_participant', // As a Participant.
 		'_bbp_allow_anonymous'        => 0,
 	);
 	foreach ( $options as $option => $value ) {
@@ -131,7 +131,7 @@ function bopal_add_profile_fields() {
 		'Website'  => array( 'url', '' ),
 		'About'    => array( 'textarea', __( 'What you do, and what you’re working on.', 'buddy-ol-pal' ) ),
 	);
-	$order = 1;
+	$order  = 1;
 	foreach ( $fields as $name => list( $type, $description ) ) {
 		++$order;
 		if ( ! xprofile_get_field_id_from_name( $name ) ) {

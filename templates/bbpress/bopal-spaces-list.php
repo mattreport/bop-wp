@@ -13,7 +13,7 @@ $bopal_all     = bopal_board_spaces();
 $bopal_unread  = bopal_board_unread_spaces();
 $bopal_current = bbp_is_single_topic() ? bbp_get_topic_forum_id() : ( bbp_is_single_forum() ? bbp_get_forum_id() : 0 );
 
-$bopal_row = function ( $forum, $icon, $meta ) use ( $bopal_unread, $bopal_current ) {
+$bopal_row   = function ( $forum, $icon, $meta ) use ( $bopal_unread, $bopal_current ) {
 	$new = $bopal_unread[ $forum->ID ] ?? 0;
 	printf(
 		'<li class="bopal-spacelist__row"><a class="bopal-spacelist__link" href="%1$s"%2$s>%3$s<span class="bopal-spacelist__text"><span class="bopal-spacelist__name">%4$s</span><span class="bopal-spacelist__meta">%5$s</span></span>%6$s</a>%7$s</li>',

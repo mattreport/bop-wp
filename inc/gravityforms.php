@@ -55,7 +55,8 @@ function bopal_is_join_form( $form ) {
  */
 function bopal_join_field( $form, $key ) {
 	foreach ( $form['fields'] as $field ) {
-		if ( $key === $field->inputName || ( in_array( $key, array( 'email', 'name', 'password' ), true ) && $key === $field->type ) ) {
+		if ( $key === $field->inputName || ( // phpcs:ignore WordPress.NamingConventions.ValidVariableName -- Gravity Forms's.
+			in_array( $key, array( 'email', 'name', 'password' ), true ) && $key === $field->type ) ) {
 			return $field;
 		}
 	}
@@ -461,6 +462,7 @@ add_filter(
 );
 
 /* ---------- One-email signup ---------- */
+
 /*
  * With email confirmation on in the User Registration feed, the add-on keeps a signup pending and emails a link. Here that
  * link opens BuddyPress's Activate page with its one "Confirm and sign in" button, as after the built-in form. Other forms'
@@ -543,7 +545,7 @@ add_action(
 			wp_safe_redirect( bopal_login_url( bopal_board_url() ) );
 			exit;
 		}
-		if ( ! $signup || 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		if ( ! $signup || 'post' !== sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) {
 			return;
 		}
 		$result = GFUserSignups::activate_signup( bopal_join_requested_key() );

@@ -4,7 +4,7 @@
  * the theme's styles, so it looks the same whatever theme is active. With the "theme" frame the same pages sit between
  * the theme's header and footer.
  *
- * bbPress and BuddyPress still produce the content themselves (their theme compatibility fills the_content); this only
+ * Both bbPress and BuddyPress still produce the content themselves (their theme compatibility fills the_content); this only
  * chooses the file around it.
  *
  * @package buddy-ol-pal
@@ -101,9 +101,8 @@ add_filter(
 
 /* ---------- Styles and scripts ---------- */
 
-// Colors and fonts, for every stylesheet below and for the log-in page.
-add_action( 'wp_enqueue_scripts', 'bopal_register_tokens', 1 );
-add_action( 'login_enqueue_scripts', 'bopal_register_tokens', 1 );
+// Colors and fonts, for every stylesheet below, the log-in page and the account menu block in the editor.
+add_action( 'init', 'bopal_register_tokens', 5 );
 
 /**
  * Registers the colors and fonts every other stylesheet builds on.
@@ -122,6 +121,7 @@ add_action(
 		}
 		wp_enqueue_style( 'bopal-community' );
 		wp_dequeue_style( 'bbp-default' ); // Our templates cover every board page.
+		wp_dequeue_style( 'bbp-default-rtl' );
 		if ( bopal_is_join_page() || bp_is_members_directory() ) {
 			wp_dequeue_style( 'bp-nouveau' ); // So do these; its rules for forms and cards would win over ours.
 		}

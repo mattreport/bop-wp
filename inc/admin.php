@@ -1,6 +1,6 @@
 <?php
 /**
- * wp-admin: the Community menu (the setup guide, then the settings), notices, and the paid level on a user's screen.
+ * In wp-admin: the Community menu (the setup guide, then the settings), notices, and the paid level on a user's screen.
  *
  * @package buddy-ol-pal
  */
@@ -19,7 +19,7 @@ function bopal_admin_url( $args = array() ) {
 add_action(
 	'admin_menu',
 	function () {
-		add_menu_page( __( 'Community', 'buddy-ol-pal' ), __( 'Community', 'buddy-ol-pal' ), 'manage_options', 'buddy-ol-pal', get_option( 'bopal_ready' ) ? 'bopal_settings_page' : 'bopal_setup_page', 'dashicons-groups', 3 );
+		add_menu_page( __( 'Community', 'buddy-ol-pal' ), __( 'Community', 'buddy-ol-pal' ), 'manage_options', 'buddy-ol-pal', get_option( 'bopal_ready' ) ? 'bopal_settings_page' : 'bopal_setup_page', 'dashicons-groups' );
 		// The same screen, for owners who look under Settings first. An address as the slug makes it a plain link.
 		add_options_page( __( 'Buddy Ol’ Pal', 'buddy-ol-pal' ), __( 'Buddy Ol’ Pal', 'buddy-ol-pal' ), 'manage_options', 'admin.php?page=buddy-ol-pal' );
 	}
@@ -29,7 +29,7 @@ add_action(
  * Whether this is the plugin's own screen.
  */
 function bopal_is_admin_page() {
-	return 'buddy-ol-pal' === ( $_GET['page'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which screen.
+	return 'buddy-ol-pal' === sanitize_key( wp_unslash( $_GET['page'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which screen.
 }
 
 // Right after activation: the setup guide.

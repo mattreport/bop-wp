@@ -30,11 +30,11 @@ $bopal_image   = fn( $id ) => '<div class="bopal-course__image" aria-hidden="tru
 			<ul class="bopal-courses">
 				<?php
 				foreach ( $bopal_mine as $bopal_id ) :
-					$bopal_lessons  = array_map( 'intval', llms_get_post( $bopal_id )->get_lessons( 'ids' ) );
-					$bopal_total    = count( $bopal_lessons );
-					$bopal_done     = count( array_filter( $bopal_lessons, fn( $id ) => $bopal_student->is_complete( $id, 'lesson' ) ) );
-					$bopal_next     = $bopal_total > $bopal_done ? (int) $bopal_student->get_next_lesson( $bopal_id ) : 0;
-					$bopal_space    = bopal_course_forum_id( $bopal_id );
+					$bopal_lessons = array_map( 'intval', llms_get_post( $bopal_id )->get_lessons( 'ids' ) );
+					$bopal_total   = count( $bopal_lessons );
+					$bopal_done    = count( array_filter( $bopal_lessons, fn( $id ) => $bopal_student->is_complete( $id, 'lesson' ) ) );
+					$bopal_next    = $bopal_total > $bopal_done ? (int) $bopal_student->get_next_lesson( $bopal_id ) : 0;
+					$bopal_space   = bopal_course_forum_id( $bopal_id );
 					if ( ! $bopal_done ) {
 						$bopal_label = __( 'Start the course', 'buddy-ol-pal' );
 					} elseif ( $bopal_next ) {

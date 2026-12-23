@@ -190,8 +190,8 @@ function bopal_join_form_status() {
 		return;
 	}
 	$form   = GFAPI::get_form( (int) bopal_setting( 'form_id' ) );
-	$button = function ( $do, $label ) {
-		printf( '<a class="button" href="%1$s">%2$s</a> ', esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'bopal_join_form', 'do' => $do ), admin_url( 'admin-post.php' ) ), 'bopal_join_form' ) ), esc_html( $label ) );
+	$button = function ( $what, $label ) {
+		printf( '<a class="button" href="%1$s">%2$s</a> ', esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'bopal_join_form', 'do' => $what ), admin_url( 'admin-post.php' ) ), 'bopal_join_form' ) ), esc_html( $label ) );
 	};
 	echo '<div class="bopal-card"><h2>' . esc_html__( 'The Join form', 'buddy-ol-pal' ) . '</h2>';
 	if ( $form ) {
@@ -224,7 +224,7 @@ add_action(
 		if ( ! current_user_can( 'manage_options' ) || ! function_exists( 'bopal_join_create_form' ) || ! GFCommon::current_user_can_any( 'gravityforms_edit_forms' ) ) {
 			wp_die( esc_html__( 'You aren’t allowed to do that.', 'buddy-ol-pal' ), 403 );
 		}
-		if ( 'feed' === ( $_GET['do'] ?? '' ) ) {
+		if ( 'feed' === sanitize_key( wp_unslash( $_GET['do'] ?? '' ) ) ) {
 			$form   = GFAPI::get_form( (int) bopal_setting( 'form_id' ) );
 			$result = $form && ! bopal_join_has_feed( $form ) ? bopal_join_add_feed( $form ) : 0;
 			$text   = __( 'The form creates accounts now.', 'buddy-ol-pal' );
@@ -306,7 +306,7 @@ function bopal_settings_page() {
 			printf( '<a class="nav-tab%1$s" href="%2$s"%3$s>%4$s</a>', $key === $tab ? ' nav-tab-active' : '', esc_url( bopal_admin_url( 'overview' === $key ? array() : array( 'tab' => $key ) ) ), $key === $tab ? ' aria-current="page"' : '', esc_html( $title ) );
 		}
 		echo '</nav>';
-		settings_errors(); // Ours, and WordPress's "Settings saved."
+		settings_errors(); // Ours, and the "Settings saved" that WordPress adds.
 		if ( 'form' === bopal_setting( 'join' ) && ! ( function_exists( 'bopal_join_form' ) && bopal_join_form() ) ) {
 			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'Nobody can join right now: the Join form is missing or switched off, or Gravity Forms and its User Registration add-on aren’t both active. Bring it back, or choose another way to join.', 'buddy-ol-pal' ) . ' <a href="' . esc_url( bopal_admin_url( array( 'tab' => 'joining' ) ) ) . '">' . esc_html__( 'Joining', 'buddy-ol-pal' ) . '</a></p></div>';
 		}
@@ -371,6 +371,14 @@ function bopal_settings_overview() {
 		</ul>
 		<p class="description"><?php esc_html_e( 'To add to the Library, open a post or page and choose Members under “Who can see this?”.', 'buddy-ol-pal' ); ?></p>
 	</div>
+	<form class="bopal-card" method="post" action="<?php echo esc_url( admin_url( 'options.php' ) ); ?>">
+		<?php settings_fields( 'bopal' ); ?>
+		<h2><?php esc_html_e( 'If you delete this plugin', 'buddy-ol-pal' ); ?></h2>
+		<p><?php esc_html_e( 'Its settings are always deleted. It normally keeps which Library items are for members, who has the paid level, likes and course links, so installing it again picks up where you left off.', 'buddy-ol-pal' ); ?></p>
+		<p><?php bopal_checkbox( 'erase', __( 'Delete those too', 'buddy-ol-pal' ) ); ?><br>
+			<span class="description"><?php esc_html_e( 'This can’t be undone. Spaces, posts, profiles and messages stay in bbPress and BuddyPress either way.', 'buddy-ol-pal' ); ?></span></p>
+		<?php submit_button( __( 'Save changes', 'buddy-ol-pal' ), 'secondary' ); ?>
+	</form>
 	<?php
 }
 
