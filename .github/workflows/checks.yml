@@ -18,7 +18,7 @@ jobs:
     name: Coding standards
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -51,14 +51,14 @@ jobs:
       WP_VERSION: ${{ matrix.wordpress }}
       ONLY: ${{ matrix.stages }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           coverage: none
           extensions: mysqli, gd, intl, zip
           tools: wp-cli
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: sudo systemctl start mysql.service
@@ -67,7 +67,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: tests
       - run: bash tests/run.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: screenshots and logs, WordPress ${{ matrix.wordpress }}

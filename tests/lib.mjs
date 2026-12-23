@@ -27,7 +27,8 @@ export function site( name, port ) {
 		wp: ( ...args ) => execFileSync( 'wp', args, { cwd: dir, encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'pipe' ] } ).trim(),
 		eval: ( code ) => execFileSync( 'wp', [ 'eval', code, '--user=admin' ], { cwd: dir, encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'pipe' ] } ).trim(),
 		mails: () => fs.existsSync( dir + '/wp-content/mail.log' ) ? fs.readFileSync( dir + '/wp-content/mail.log', 'utf8' ).trim().split( '\n' ).filter( Boolean ).map( ( l ) => JSON.parse( l ) ) : [],
-		log: () => fs.existsSync( dir + '/wp-content/debug.log' ) ? fs.readFileSync( dir + '/wp-content/debug.log', 'utf8' ) : '',
+		// BuddyPress gives a text column a default value. MySQL refuses it and MariaDB doesn't; the table works either way.
+		log: () => fs.existsSync( dir + '/wp-content/debug.log' ) ? fs.readFileSync( dir + '/wp-content/debug.log', 'utf8' ).replace( /^.*ALTER TABLE \w+bp_invitations ALTER COLUMN `content` SET DEFAULT ''.*\n?/gm, '' ) : '',
 	};
 }
 
