@@ -1,0 +1,77 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Coding standards
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer
+      - run: composer install --no-interaction --no-progress
+      - run: composer lint
+
+  stages:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Newest WordPress
+            wordpress: latest
+            php: '8.4'
+            stages: 1 2 3 4 5 6 check
+          - name: Oldest supported WordPress and PHP
+            wordpress: '6.7'
+            php: '8.1'
+            stages: 1 2 3
+    env:
+      BOPAL_TESTS: /tmp/bopal-tests
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_HOST: 127.0.0.1
+      WP_VERSION: ${{ matrix.wordpress }}
+      ONLY: ${{ matrix.stages }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          extensions: mysqli, gd, intl, zip
+          tools: wp-cli
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo systemctl start mysql.service
+      - run: npm ci
+        working-directory: tests
+      - run: npx playwright install --with-deps chromium
+        working-directory: tests
+      - run: bash tests/run.sh
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots and logs, WordPress ${{ matrix.wordpress }}
+          path: |
+            /tmp/bopal-tests/shots
+            /tmp/bopal-tests/*.log
+            /tmp/bopal-tests/*/wp-content/debug.log

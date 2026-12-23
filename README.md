@@ -48,6 +48,13 @@ Spaces, posts, profiles and messages stay in bbPress and BuddyPress. **Posts and
 
 Try it on a test site, [report what breaks](https://github.com/mattreport/bop-wp/issues), or send a pull request. There is no build step: clone this repository into `wp-content/plugins/` and activate it.
 
+Before you send a pull request:
+
+- `composer install && composer lint` checks WordPress's coding standards. `composer fix` corrects most of what it finds.
+- `bash tests/run.sh` tries the whole plugin on a new WordPress in a real browser. [tests/README.md](tests/README.md) says what it needs.
+
+GitHub runs both on every pull request, except the Gravity Forms tests, which need the paid plugin.
+
 ### How the code fits together
 
 `buddy-ol-pal.php` loads only the admin screens until setup is finished and both required plugins are active. Then it loads the community:
@@ -63,6 +70,7 @@ Try it on a test site, [report what breaks](https://github.com/mattreport/bop-wp
 | `inc/profiles.php` | Profiles, mentions and messages, on BuddyPress |
 | `inc/signup.php`, `inc/accounts.php` | Joining, logging in, the account menu |
 | `inc/library.php` | Members-only posts and pages |
+| `inc/privacy.php` | Exporting and erasing personal data; likes of deleted accounts |
 | `inc/course-spaces.php` | Who may open a course's space; runs without LifterLMS too, so they stay closed |
 | `inc/lifterlms.php` | Course spaces and the Courses page, with LifterLMS |
 | `inc/gravityforms.php` | The Join form and payments, with Gravity Forms |
